@@ -2,7 +2,7 @@
 @Component
 struct Index {
   @State message: string = 'Hello World';
-  //hjyhjy
+  //hjy
   build() {
     RelativeContainer() {
       Text(this.message)
