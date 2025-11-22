@@ -1,8 +1,8 @@
 @Component
-export default struct Mine {
+export default struct Mine{
   build() {
-    Column() {
-      Text("Mine");
+    Column(){
+      Text("Mine")
     }
   }
 }
