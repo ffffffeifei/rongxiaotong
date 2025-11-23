@@ -26,7 +26,7 @@ export interface IGoodsData {
   navigateLastPage: number;
 }
 
-export interface IGoodsItem {
+export  interface IGoodsItem {
   orderId: number;
   title: string;
   price: string;
