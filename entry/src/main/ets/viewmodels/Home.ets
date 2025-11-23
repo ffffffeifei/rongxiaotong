@@ -2,7 +2,7 @@ export interface IGoodsResponse {
   flag: boolean;
   code: number;
   message: string;
-  data: IGoodsData;
+  data: IGoodsData ;
 }
 
 export interface IGoodsData {
