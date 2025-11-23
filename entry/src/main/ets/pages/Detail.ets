@@ -2,20 +2,19 @@ import router from '@ohos.router';
 import http from '@ohos.net.http';
 import { IDetailResponse, IGoods, IGoodsModel } from '../viewmodels/Detail';
 
+
 interface IParams {
   id: number
 }
 
+
 @Entry
 @Component
 struct Detail {
-  // 要接收首页传递过来的商品主键ID? 在哪里收? aboutToAppear 如何收?
-  // 需求根据用户的点击,显示对应的商品的详情
-  @State message: string = '商品详情页';
+  @State
+  isShow: boolean = false;
   @State gid: number = 0;
-  // 在鸿蒙里面 在state 里面定义数据类型的时候,如果是对象,则需要为其指定初始值为非字面量的对象
-  // 鸿蒙里面的规范,需要手工的进行实例对象传递
-  // 我们要定义 IGoods 类型的类(构造函数),然后在使用 new IGoods(); 全部是使用第三方的工具实现的 i2c
+
   @State info: IGoods = new IGoodsModel({
     orderId: 0,
     title: '',
@@ -31,9 +30,12 @@ struct Detail {
     address: '',
   });
 
+
+
   getGoodsDetailByIdApi() {
+
     const xhr = http.createHttp();
-    const url = `http://10.253.149.243:9090/order/selectById/${this.gid}`;
+    const url = `http://10.191.64.98:9090/order/selectById/${this.gid}`;
 
     xhr.request(url, {
       method: http.RequestMethod.GET,
@@ -43,15 +45,13 @@ struct Detail {
       } else {
         const response = data.result as string;
         const goodsResponse = JSON.parse(response) as IDetailResponse;
-        this.info = goodsResponse.data; // 商品的详情
-
+        this.info = goodsResponse.data;
       }
     })
   }
 
   aboutToAppear(): void {
-    // 注意: 由于传递的参数的类型是用户自定义的, router 模块  getParams 需要开发者为其指定类型
-    const params = router.getParams() as IParams; // 接收路由跳转时候传递的参数
+    const params = router.getParams() as IParams;
     this.gid = params.id;
 
     // 接下来根据 id 获取商品的详情
@@ -59,23 +59,144 @@ struct Detail {
 
   }
 
-  build() {
-    Row() {
-      Column() {
-        Text(`id: ${this.gid}`)
 
-        Text(`商品的名称: ${this.info.title} 商品的价格: ${this.info.price}`)
+  @Builder
+  showInfo() {
+    Column() {
+      List() {
+        ListItem() {
+          Text(`买家姓名: ${this.info.ownName}`)
+        }.padding({ left: 20, right: 20 }).height(60)
 
-        // 现在希望通过程序的方式进行返回
-        Button('返回').onClick((event: ClickEvent) => {
-          router.back(); // 1. 返回的意思 自动返回到来的页面
-          // router.pushUrl({
-          //   url: 'pages/Index'
-          // })
-        })
+        ListItem() {
+          Text(`买家地址: ${this.info.address}`)
+        }.padding({ left: 20, right: 20 }).height(60)
+
+        ListItem() {
+          Row() {
+            Button("取消").type(ButtonType.Normal).onClick(() => {
+              this.isShow = false;
+            })
+          }.width('100%').justifyContent(FlexAlign.Center)
+        }.padding({ left: 20, right: 20 }).height(60)
       }
-      .width('100%')
+      .divider({
+        strokeWidth: 1,
+        color: '#f1f1f1',
+        startMargin: 20,
+        endMargin: 20
+      })
     }
+  }
+
+  build() {
+    Stack({ alignContent: Alignment.Top }) {
+      Stack({ alignContent: Alignment.Start }) {
+        Text('详细信息')
+          .width('100%')
+          .height(60)
+          .fontSize(20)
+          .width('100%')
+          .textAlign(TextAlign.Center)
+        Image($r('app.media.iv_back_selected')).width(40).height(40)
+          .onClick(() => {
+            router.back();
+
+          }).margin({ left: 10 })
+      }.height(60).width('100%').margin({ top: 10 }).zIndex(1)
+
+      Column() {
+        Image(`http://106.52.75.114/file/order/${this.info.picture}`)
+          .width('100%')
+          .height(280)
+          .margin({ bottom: 8 })
+          .borderRadius(10)
+        Flex({ justifyContent: FlexAlign.Start, alignItems: ItemAlign.Center }) {
+          Text(this.info.title).fontSize(30)
+        }.height(60)
+
+        Divider().margin(10).color(Color.Gray)
+        Flex({ justifyContent: FlexAlign.Start, alignItems: ItemAlign.Start }) {
+          Text(this.info.content).fontSize(20)
+        }.height(160).padding({ left: 10 })
+
+        Flex({ justifyContent: FlexAlign.Start, alignItems: ItemAlign.Center }) {
+          Text(`￥${this.info.price}`).fontSize(25).fontColor(Color.Red)
+        }.height(40).padding({ left: 10 })
+
+        Flex({ justifyContent: FlexAlign.SpaceBetween, alignItems: ItemAlign.Center }) {
+          Text(`发布时间: ${this.info.createTime}`).fontSize(16)
+          Text(`最近修改时间: ${this.info.updateTime}`).fontSize(16)
+        }.height(50).padding({ left: 10 }).margin({ bottom: 10 })
+
+        Flex({ justifyContent: FlexAlign.SpaceAround, alignItems: ItemAlign.Center }) {
+          Row() {
+            Image($r('app.media.map')).width(20).height(20).margin({ bottom: 5 })
+            Column() {
+              // Text(this.info.address)
+              // Text(`${this.info.type=="needs"?"买家":"卖家"}距您${this.distance}公里`)
+            }
+            .onClick(() => {
+              // let fromLat = AppStorage.get("lat") as number
+              // let fromLon = AppStorage.get("lon") as number
+              // let toLat = this.lat
+              // let toLon = this.lon
+              // if(fromLat&&fromLon&&toLat&&toLon){
+              //   router.pushUrl({
+              //     url:"pages/MapPage",
+              //     params: {
+              //       fromLat,
+              //       fromLon,
+              //       toLat,
+              //       toLon
+              //     }
+              //   })
+              // }
+
+            })
+          }
+
+          Column() {
+            Button('加入购物车')
+              .visibility( this.info.type == 'goods' ? Visibility.Visible : Visibility.None )
+              .backgroundColor(Color.Red)
+              .onClick(() => {
+                /*
+                 * 添加商品到购物车
+               * */
+                AlertDialog.show({
+                  title: '提示',
+                  message: "请先登录！",
+                  primaryButton: {
+                    value: '确定',
+                    action: () => {
+                    }
+                  }
+                })
+
+              })
+            Button('联系买家')
+              .visibility( this.info.type == 'needs' ? Visibility.Visible : Visibility.None )
+              .onClick(() => {
+                this.isShow = true;
+              })
+              .bindSheet($$this.isShow, this.showInfo(), {
+                height: "30%"
+              })
+          }
+        }.margin({ bottom: 10 })
+
+      }
+      .zIndex(-1)
+      .margin({
+        top: 70,
+        bottom: 10,
+        left: 10,
+        right: 10
+      })
+
+    }
+    .width('100%')
     .height('100%')
   }
 }
