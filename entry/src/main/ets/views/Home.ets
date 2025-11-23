@@ -18,7 +18,7 @@ export default struct Home{
   getGoodsListApi(){
     //这个方法里面做网络请求
     const xhr = http.createHttp();//创建一个可以做网络请求的对象
-    const url = 'http://10.252.117.74:9090/order/All/1'; // localhost 地址 本机的回环地址，只能在本机使用
+    const url = 'http://10.253.158.123:9090/order/All/1'; // localhost 地址 本机的回环地址，只能在本机使用
     //接口地址要使用 局域网IP地址，或者是公网地址
     //Windows电脑：命令行 ipconfig
     //Linux电脑：命令行 ifconfig
@@ -38,7 +38,7 @@ export default struct Home{
           const goodsResponse = JSON.parse(response) as IGoodsResponse; //可以把json格式的字符串转化为 arkts 里面的对象，或者是对象数组
           // arkts是强类型语言 goodsResponse 就是这个接口返回的对象
 
-          //console.log('api-data',JSON.stringify(goodsResponse));
+          console.log('api-data',JSON.stringify(goodsResponse));
 
           //把数据在页面上显示出来
           //数据驱动，数据响应式
