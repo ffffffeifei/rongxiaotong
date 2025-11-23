@@ -2,7 +2,7 @@ export interface IGoodsResponse {
   flag: boolean;
   code: number;
   message: string;
-  data: IGoodsData ;
+  data: IGoodsData;
 }
 
 export interface IGoodsData {
@@ -26,7 +26,7 @@ export interface IGoodsData {
   navigateLastPage: number;
 }
 
-export interface IGoodsItem {
+export  interface IGoodsItem {
   orderId: number;
   title: string;
   price: string;
