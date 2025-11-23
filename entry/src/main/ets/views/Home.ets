@@ -1,6 +1,11 @@
 import http from '@ohos.net.http';
 import { IGoodsItem } from '../models/Home';
 import { IGoodsResponse } from '../viewmodels/Home';
+import { router } from '@kit.ArkUI';
+
+//目前做的这些页面，或者是qpp应用 都有路由的概念
+
+//路由的概念最先是后端，指的是一个url地址对应于一个应用程序
 
 @Component
 export default struct Home {
@@ -16,7 +21,7 @@ export default struct Home {
   // 该接口返回的商品信息,存在两种类型的商品,一种是卖的商品(卖家) 一种是求购信息(买家)
   getGoodsListApi() {
     const xhr = http.createHttp();
-    const url = 'http://10.191.64.98:9090/order/All/1';
+    const url = 'http://10.253.149.243:9090/order/All/1';
 
     xhr.request(url, {
       method: http.RequestMethod.GET,
@@ -176,10 +181,11 @@ export default struct Home {
             .margin(5)
             .padding(10)
             .onClick(() => { //添加到商品/需求详情的跳转
-              //router.pushUrl({
+              router.pushUrl({
               //  url: 'pages/GoodsInfoPage',
-              //  params: item
-              //})
+              url: 'pages/Detail',
+              params: {id: item.orderId}
+              })
             })
           })
 
@@ -188,6 +194,7 @@ export default struct Home {
       .scrollable(ScrollDirection.Vertical)
       .height(400)
       .margin({ top: 10, right: 10, left: 10 })
+      .padding({bottom: 80})
       .onScrollEdge(() => {
         if (this.word == '') {
           //this.getAllGoods(this.pageNum + 1)

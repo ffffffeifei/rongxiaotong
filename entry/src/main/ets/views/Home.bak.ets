@@ -1,3 +1,5 @@
+// 这个模块是鸿蒙内置的核心模块,导入即可使用 内置 sdk
+// http 模块是专门做网络请求
 import http from '@ohos.net.http'
 // 如果是单个暴露的,则需要使用 {  } 按需导入
 import { IGoodsItem, IGoodsResponse } from '../viewmodels/Home';
