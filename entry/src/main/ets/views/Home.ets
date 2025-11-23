@@ -1,7 +1,26 @@
 import http from '@ohos.net.http';
-import { IGoodsItem } from '../models/Home';
-import { IGoodsResponse } from '../viewmodels/Home';
-import router from '@ohos.router';
+import { IGoodsResponse,IGoodsItem } from '../viewmodels/Home';
+import router from '@ohos.router'; // 完成页面路由相关的模块( 路由 )
+
+// 目前做的这些网页,或者是 app应用,都有路由的概念
+
+// 路由的概念最先是后端的, 指的是一个url地址对应于一个应用程序
+
+// 例如: 首页url  http://www.nxshop/index.php
+// 例如: 注册url  http://www.nxshop/register.php
+// 例如: 登录url http://www.nxshop/login.php
+
+// 后期 做了单一入口
+// 项目只有一个入口 http://www.nxshop/index.php?c=Auth&a=register Auth.php functon Register()
+// 项目只有一个入口 http://www.nxshop/index.php?c=Auth&a=login --- Auth.php functon Login()
+
+// 慢慢的发展,前端也引入路由的概念 (尤其是在 vue react 开发的 spa 单页面应用里面较为常见)
+// 指的是也是一个路径 对应一个 组件
+// 首页 Index.ets
+// 详情页 Detail.ets
+
+// 路由相关
+// 1. 路由的跳转 2. 路由参数 3. 获取路由参数
 
 @Component
 export default struct Home {
@@ -17,7 +36,7 @@ export default struct Home {
   // 该接口返回的商品信息,存在两种类型的商品,一种是卖的商品(卖家) 一种是求购信息(买家)
   getGoodsListApi() {
     const xhr = http.createHttp();
-    const url = `http://172.20.10.2:9090/order/All/1`;
+    const url = 'http://10.191.64.98:9090/order/All/1';
 
     xhr.request(url, {
       method: http.RequestMethod.GET,
@@ -42,7 +61,6 @@ export default struct Home {
     this.getGoodsListApi()
 
   }
-
 
 
   initializeImageData() {
@@ -176,11 +194,26 @@ export default struct Home {
             .borderColor('#ffffff')
             .margin(5)
             .padding(10)
-            .onClick(() => { //添加到商品/需求详情的跳转
+            .onClick(() =>{
+              // 1. 先排查点击事件是否正常的被绑定? 在点击的时候,去做一些事情(调试的技巧)
+              // 1.1 控制台打印
+              // console.log('click-data....');
+              // 1.2 弹窗
+              // AlertDialog.show({message: '提示信息'});
+
+              //  router.pushUrl 要保证能用
+              // 1. url 地址必须是存在切合法(存在指的是在路径下有这个 ets 文件 切文件要被 @entry 修饰)
+              // 2. 且被注册的
+              // 点击之后,跳转到商品的详情页 Detail.ets 还需要传递一个商品的主键ID,详情也会根据这个ID获取对应的商品的详情
               router.pushUrl({
-                url: 'pages/Detail',
-                params: {id: item.orderId},
+                // url: 'pages/Detail' , // url属性的值,不能以 / 开头, 是从项目的 pages 开始算的 item.orderId
+                // url: 'pages/Detail', // 手工的硬编码写,不会执行提示
+                url: 'pages/Detail', // 我们一般是先写斜线,让其自动补齐路径,最后把最前面的斜线去掉
+                params: {id: item.orderId}, // 路由模块在做跳转的时候,可以通过  params 传递参数
+
               })
+
+
             })
           })
 

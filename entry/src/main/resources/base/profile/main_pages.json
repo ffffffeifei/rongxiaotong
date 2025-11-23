@@ -1,8 +1,8 @@
 {
   "src": [
     "pages/Index",
-    "pages/Detail",
     "pages/Demo1",
-    "pages/Demo2"
+    "pages/Demo2",
+    "pages/Detail"
   ]
 }
