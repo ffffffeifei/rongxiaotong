@@ -51,8 +51,13 @@ struct NetPage {
     this.goodsList = response.data.list;
   }
 
+  async getGoodsList(){
+    const path = '/order/All/1';
+    const response = await getGoodsListByAxios<IGoodsResponse>(path);
+    console.log('axios-data',JSON.stringify(response));
+  }
   aboutToAppear(): void {
-    this.getGoodsListByApi();
+    //this.getGoodsListByApi();
   }
 
   build() {
@@ -74,3 +79,6 @@ struct NetPage {
 }
 
 
+function getGoodsListByAxios<T>(path: string) {
+  throw new Error('Function not implemented.');
+}
