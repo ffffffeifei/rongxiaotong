@@ -44,7 +44,7 @@ struct Detail {
   getGoodsDetailByIdApi() {
     const xhr = http.createHttp();
     //接口前缀完全一样，要抽离出来
-    const url = `http://10.253.151.75:9090/order/selectById/${this.gid}`;
+    const url = `http://10.252.112.74:9090/order/selectById/${this.gid}`;
 
     xhr.request(url, {
       method: http.RequestMethod.GET,

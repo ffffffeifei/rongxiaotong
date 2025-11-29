@@ -26,3 +26,14 @@ export const getUserInfo = <T>() : Promise<T> =>{
     method: 'get'
   })
 }
+/*
+ * 用户注册接口
+ */
+export const register = <T, D>(data: D) : Promise<T> =>{
+  const path = '/user/add';
+  return httpd({
+    url: path,
+    method: 'post',
+    data
+  })
+}

@@ -21,7 +21,7 @@ export default struct Home {
   // 该接口返回的商品信息,存在两种类型的商品,一种是卖的商品(卖家) 一种是求购信息(买家)
   getGoodsListApi() {
     const xhr = http.createHttp();
-    const url = 'http://10.253.151.75:9090/order/All/1';
+    const url = 'http://10.252.112.74:9090/order/All/1';
 
     xhr.request(url, {
       method: http.RequestMethod.GET,

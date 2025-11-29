@@ -57,7 +57,7 @@ export default struct Mine {
           Button('退出').onClick(()=>{
             AlertDialog.show({message: '退出'})
             AppStorage.set<string>('token', '');
-
+            
             router.pushUrl({
               url: 'pages/Index'
             })
