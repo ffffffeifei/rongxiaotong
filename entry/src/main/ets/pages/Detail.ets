@@ -1,6 +1,7 @@
 import router from '@ohos.router';
 import http from '@ohos.net.http';
 import { IDetailResponse, IGoods, IGoodsModel } from '../viewmodels/Detail';
+import App from '@system.app';
 
 interface IParams {
   id: number
@@ -43,7 +44,7 @@ struct Detail {
   getGoodsDetailByIdApi() {
     const xhr = http.createHttp();
     //接口前缀完全一样，要抽离出来
-    const url = `http://10.253.149.243:9090/order/selectById/${this.gid}`;
+    const url = `http://10.253.151.75:9090/order/selectById/${this.gid}`;
 
     xhr.request(url, {
       method: http.RequestMethod.GET,
@@ -171,17 +172,26 @@ struct Detail {
               .onClick(() => {
                 /*
                  * 添加商品到购物车
+                 * 1.应该先判定本地存储里面是否有token 如果没有，则提示登录
+                 * 如果有 token 则不需要登陆，应该是调用加入购物车的接口
                * */
-                AlertDialog.show({
-                  title: '提示',
-                  message: "请先登录！",
-                  primaryButton: {
-                    value: '确定',
-                    action: () => {
+                const token = AppStorage.get<string>('token');
+                if(token){
+                  AlertDialog.show({message: '加入购物车成功'})
+                } else {
+                  AlertDialog.show({
+                    title: '提示',
+                    message: "请先登录！",
+                    primaryButton: {
+                      value: '确定',
+                      action: () => {
+                        router.pushUrl({
+                          url: 'pages/Login'
+                        })
+                      }
                     }
-                  }
-                })
-
+                  })
+                }
               })
             Button('联系买家')
               .visibility( this.info.type == 'needs' ? Visibility.Visible : Visibility.None )

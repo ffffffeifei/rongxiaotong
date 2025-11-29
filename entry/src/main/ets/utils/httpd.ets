@@ -1,7 +1,7 @@
 import axios, { AxiosError, AxiosResponse, InternalAxiosRequestConfig } from '@ohos/axios';
 
 const instance = axios.create({
-  baseURL: 'http://10.191.64.98:9090',
+  baseURL: 'http://10.253.151.75:9090',
   timeout: 5000,
 });
 
