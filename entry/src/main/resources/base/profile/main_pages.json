@@ -3,6 +3,7 @@
     "pages/Index",
     "pages/Demo1",
     "pages/Demo2",
-    "pages/Detail"
+    "pages/Detail",
+    "pages/NetPage"
   ]
 }
