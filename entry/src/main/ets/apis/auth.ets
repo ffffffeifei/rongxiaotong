@@ -10,5 +10,19 @@ export const loginApi = <T, D>(path: string, data: D) : Promise<T> =>{
     url: path,
     method: 'post',
     data: data
-  })//post处理的时候一般会提交额外的请求参数体
+  })
+}
+
+/*
+ * 登录用户的基本信息（这个接口要用户登录以后才可以访问）
+ * 这种类型的接口叫：鉴权接口
+ * 需要在请求头里面传递
+ * Authorization: 值就是成功登录后服务器颁发的 token
+ */
+export const getUserInfo = <T>() : Promise<T> =>{
+  const path = '/user/loginSelectByUsername';
+  return httpd({
+    url: path,
+    method: 'get'
+  })
 }

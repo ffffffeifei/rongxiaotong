@@ -3,6 +3,10 @@ import Home from '../views/Home';
 import Mine from '../views/Mine';
 import Searchs from '../views/Searchs';
 
+
+//使用 AppStorage.setOrCreate('token', response.data);存储的值如果需要持久存储，则需要使用另外一个
+//api 做持久化声明PersistentStorage = Persistent(持久/永久) + Storage(存储)
+PersistentStorage.persistProp<string>('token', '');
 // @ entry 修饰的组件一般叫做 页面组件,可以被路由导航
 
 @Entry
