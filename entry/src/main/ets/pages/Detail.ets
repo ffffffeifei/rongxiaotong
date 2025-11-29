@@ -2,19 +2,20 @@ import router from '@ohos.router';
 import http from '@ohos.net.http';
 import { IDetailResponse, IGoods, IGoodsModel } from '../viewmodels/Detail';
 
-
 interface IParams {
   id: number
 }
 
-
 @Entry
 @Component
 struct Detail {
-  @State
-  isShow: boolean = false;
+  // 要接收首页传递过来的商品主键ID? 在哪里收? aboutToAppear 如何收?
+  // 需求根据用户的点击,显示对应的商品的详情
+  @State isShow: boolean = false;
   @State gid: number = 0;
-
+  // 在鸿蒙里面 在state 里面定义数据类型的时候,如果是对象,则需要为其指定初始值为非字面量的对象
+  // 鸿蒙里面的规范,需要手工的进行实例对象传递
+  // 我们要定义 IGoods 类型的类(构造函数),然后在使用 new IGoods(); 全部是使用第三方的工具实现的 i2c
   @State info: IGoods = new IGoodsModel({
     orderId: 0,
     title: '',
@@ -30,12 +31,19 @@ struct Detail {
     address: '',
   });
 
-
-
+  //该代码通过回调函数的方式获取服务器接口响应的内容
+  //这样容易造成回调地狱（callback hell）
+  //两种编程范式：
+  //1.同步代码（代码从上倒下顺序执行）上面的代码不执行，下面的代码不会执行（阻塞，用户体验差）
+  //2.异步代码：在代码里比较耗时的操作都将作为异步代码来运行，不会阻塞代码，但是会传递一个回调函数，当同步的代码执行完毕，如果耗时代码执行有结果后会通过回调函数把结果返回
+  //3.但是如果我们在开发时，如果异步之间没有严格的依赖则没有问题，但如果异步代码之间有严格的依赖关系则会出问题
+  //4.如何把异步嵌套的回调地狱使用同步的方式来避免
+  //4.1 promise编程（pending->reject/fullfill）代码不优雅
+  //4.2 async +
   getGoodsDetailByIdApi() {
-
     const xhr = http.createHttp();
-    const url = `http://172.20.10.2:9090/order/selectById/${this.gid}`;
+    //接口前缀完全一样，要抽离出来
+    const url = `http://10.253.149.243:9090/order/selectById/${this.gid}`;
 
     xhr.request(url, {
       method: http.RequestMethod.GET,
@@ -45,21 +53,21 @@ struct Detail {
       } else {
         const response = data.result as string;
         const goodsResponse = JSON.parse(response) as IDetailResponse;
-        this.info = goodsResponse.data;
+        this.info = goodsResponse.data; // 商品的详情
+
       }
     })
   }
 
   aboutToAppear(): void {
-    const params = router.getParams() as IParams;
+    // 注意: 由于传递的参数的类型是用户自定义的, router 模块  getParams 需要开发者为其指定类型
+    const params = router.getParams() as IParams; // 接收路由跳转时候传递的参数
     this.gid = params.id;
 
     // 接下来根据 id 获取商品的详情
     this.getGoodsDetailByIdApi();
 
   }
-
-
   @Builder
   showInfo() {
     Column() {
@@ -200,3 +208,4 @@ struct Detail {
     .height('100%')
   }
 }
+
