@@ -13,12 +13,13 @@ export default class EntryAbility extends UIAbility {
   onDestroy(): void {
     hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onDestroy');
   }
-  //app开发时：app的页面要呈现出来，有一个舞台的概念（stage）
+
+  // App 开发的时候, App 的页面要呈现出来, 在逻辑上面是存在一个舞台的概念(stage)
   onWindowStageCreate(windowStage: window.WindowStage): void {
     // Main window is created, set main page for this ability
     hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onWindowStageCreate');
 
-    //windowStage舞台 loadContent加载一个内容
+    // windowStage 舞台  loadContent 加载一个内容  pages/Index NetPage NetPage
     windowStage.loadContent('pages/Index', (err) => {
       if (err.code) {
         hilog.error(0x0000, 'testTag', 'Failed to load the content. Cause: %{public}s', JSON.stringify(err) ?? '');

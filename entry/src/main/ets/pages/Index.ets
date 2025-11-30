@@ -3,10 +3,10 @@ import Home from '../views/Home';
 import Mine from '../views/Mine';
 import Searchs from '../views/Searchs';
 
-
-//使用 AppStorage.setOrCreate('token', response.data);存储的值如果需要持久存储，则需要使用另外一个
-//api 做持久化声明PersistentStorage = Persistent(持久/永久) + Storage(存储)
+// 使用 AppStorage.setOrCreate('token', response.data); 存储的值如果需要持久存储,则我们需要使用另外的一个
+// api 做一下持久化的声明即可 PersistentStorage = Persistent(持久\永久) + Storage(存储)
 PersistentStorage.persistProp<string>('token', '');
+
 // @ entry 修饰的组件一般叫做 页面组件,可以被路由导航
 
 @Entry
@@ -35,7 +35,6 @@ struct Index {
           //1.  每个选项的内容应该是很多的,不会只是一个文件,一般我们把每个选项的内容会单独的抽离到一个文件夹下面进行单独的管理
           // 这种方式也叫做 模块化开发(组件化开发)
           // 就是把功能模块单独的提取出来,放到某个目录下进行管理
-
           // Text('首页的内容').fontSize(30)
           Home();
 

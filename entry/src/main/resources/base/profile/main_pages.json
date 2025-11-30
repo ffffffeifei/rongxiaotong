@@ -6,6 +6,10 @@
     "pages/Detail",
     "pages/NetPage",
     "pages/Login",
-    "pages/Register"
+    "pages/LoginPage",
+    "pages/Demo03Page",
+    "pages/Demo04",
+    "pages/Register",
+    "pages/CartPage"
   ]
 }
