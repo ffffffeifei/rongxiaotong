@@ -4,6 +4,8 @@
     "pages/Demo1",
     "pages/Demo2",
     "pages/Detail",
-    "pages/NetPage"
+    "pages/NetPage",
+    "pages/Login",
+    "pages/Register"
   ]
 }

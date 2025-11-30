@@ -22,7 +22,7 @@ export default struct Home {
     const xhr = http.createHttp(); // 创建一个可以做网络请求的对象
 
     // 接口地址 千万注意 10.191.64.98 这个地址是大家自己使用 ipconfig 命令获取自己电脑的局域网IP地址
-    const url = 'http://172.20.10.2:9090/order/All/1'; // localhost 地址 本机的回环地址,只能在本机使用
+    const url = 'http://10.252.112.74:9090/order/All/1'; // localhost 地址 本机的回环地址,只能在本机使用
     // 接口地址要使用 局域网IP地址,或者是公网地址
     // Windows 电脑: 命令行 ipconfig
     // Linux 电脑: 命令行 ifconfig 10.191.64.98

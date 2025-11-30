@@ -57,7 +57,7 @@ struct NetPage {
     console.log('axios-data',JSON.stringify(response));
   }
   aboutToAppear(): void {
-    //this.getGoodsListByApi();
+    this.getGoodsListByApi();
   }
 
   build() {

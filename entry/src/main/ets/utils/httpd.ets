@@ -1,7 +1,7 @@
 import axios, { AxiosError, AxiosResponse, InternalAxiosRequestConfig } from '@ohos/axios';
 
 const instance = axios.create({
-  baseURL: 'http://172.20.10.2:9090',
+  baseURL: 'http://10.252.112.74:9090',
   timeout: 5000,
 });
 
@@ -10,7 +10,7 @@ const instance = axios.create({
 // 2. 普通,直接请求即可)
 instance.interceptors.request.use((config: InternalAxiosRequestConfig) => {
   // 对请求数据做点什么
-  config.headers['authori-zation'] = AppStorage.get('token') ? 'Bearer ' + AppStorage.get('token') : '';
+  config.headers['Authorization'] = AppStorage.get<string>('token') ? AppStorage.get<string>('token') : '';
 
   return config;
 }, (error: AxiosError) => {
