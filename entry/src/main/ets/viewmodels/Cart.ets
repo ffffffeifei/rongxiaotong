@@ -5,7 +5,6 @@ export interface IAddCartResponse {
   data: null;
 }
 
-
 export interface ICartListResponse {
   flag: boolean;
   code: number;
@@ -24,17 +23,9 @@ export interface ICartItem {
   count: number;
 }
 
-
 export interface IUpdateCartResponse {
   flag: boolean;
   code: number;
   message: string;
-  data: null;
-}
-
-export interface IDelResponse {
-  flag: boolean;
-  code: number;
-  message: string;
-  data: null;
+  data: ICartItem;
 }
