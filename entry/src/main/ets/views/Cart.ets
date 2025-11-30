@@ -113,9 +113,6 @@ export default struct Cart {
         } else {
           Button('购物车空空如也，赶快加入吧~')
             .onClick(()=>{
-              router.pushUrl({
-                url: 'pages/index'
-              })
             })
         }
 
