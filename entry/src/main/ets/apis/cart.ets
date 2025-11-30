@@ -28,11 +28,30 @@ export const getCartList = <T>() : Promise<T> =>{
 })
 }
 
-export const getCartLis = <T, D>(id: number, data: D) : Promise<T> =>{
-  const path = `/cart/add/${id}`;
+/*
+ * 购物车修改
+ */
+export const updateCart = <T>(id: number, count: number) : Promise<T> =>{
+  const path = `/cart/update/${id}/${count}`;
+
   return httpd({
     url: path,
-    method: 'get'
+    method: 'put'
   })
 }
+
+/*
+ * 购物车删除
+ */
+export const delCart = <T>(id: number) : Promise<T> =>{
+  const path = `/cart/delete/${id}`;
+
+  return httpd({
+    url: path,
+    method: 'delete'
+  })
+}
+
+
+
 

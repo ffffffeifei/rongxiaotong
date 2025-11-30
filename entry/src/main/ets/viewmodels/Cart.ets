@@ -27,5 +27,12 @@ export interface IUpdateCartResponse {
   flag: boolean;
   code: number;
   message: string;
-  data: ICartItem;
+  data: null;
+}
+
+export interface IDelResponse {
+  flag: boolean;
+  code: number;
+  message: string;
+  data: null;
 }
