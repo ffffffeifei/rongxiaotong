@@ -1,7 +1,7 @@
 import router from '@ohos.router'
-import { register } from '../apis/auth';
+import promptAction from '@ohos.promptAction';
 import { IRegister, IRegisterResponse } from '../viewmodels/Register';
-
+import { register } from '../apis/auth';
 
 @Entry
 @Component
@@ -121,46 +121,55 @@ struct Register {
               .fontSize(16)
               .onClick(async () => {
                 // 1. 校验信息的合法性
-                if(this.username.trim() == ''){
-                  AlertDialog.show({message: '用户名不能为空'})
-                  return;
-                }
-                if(this.nickName.trim() == ''){
-                  AlertDialog.show({message: '用户昵称不能为空'})
-                  return;
-                }
-                if(this.password.trim() == ''){
-                  AlertDialog.show({message: '密码不能为空'})
-                  return;
-                }
-                if(this.repassword.trim() == ''){
-                  AlertDialog.show({message: '确认密码不能为空'})
-                  return;
-                }
-                if(this.repassword.trim() != this.password.trim()){
-                  AlertDialog.show({message: '密码和确认密码必须一致'})
+                if (this.username.trim() == '') {
+                  AlertDialog.show({ message: '用户名不能为空' });
                   return;
                 }
 
+                if (this.nickName.trim() == '') {
+                  AlertDialog.show({ message: '用户昵称不能为空' });
+                  return;
+                }
+
+                if (this.password.trim() == '') {
+                  AlertDialog.show({ message: '密码不能为空' });
+                  return;
+                }
+
+                if (this.repassword.trim() == '') {
+                  AlertDialog.show({ message: '确认密码不能为空' });
+                  return;
+                }
+
+                if (this.repassword.trim() != this.password.trim()) {
+                  AlertDialog.show({ message: '密码和确认密码必须一致' });
+                  return;
+                }
+
+                // const postData = ;
+
+                console.log('post-data', JSON.stringify({
+                  "avatar": "bedd8511502f4736a8629ac5c3a2e84a.png", // 默认头像
+                  "nickName": this.nickName,
+                  "password": this.password,
+                  "userName": this.username
+                }));
 
                 // 2. 准备提交的数据
                 const response = await register<IRegisterResponse, IRegister>({
-                  "avatar": "bedd8511502f4736a8629ac5c3a2e84a.png",
+                  "avatar": "bedd8511502f4736a8629ac5c3a2e84a.png", // 默认头像
                   "nickName": this.nickName,
                   "password": this.password,
                   "userName": this.username
                 });
-
-                if(response.flag){
-
-                  AlertDialog.show({message: response.message + ':' + response.data})
+                if (response.flag) {
+                  AlertDialog.show({ message: response.message })
                   router.pushUrl({
                     url: 'pages/Login'
                   })
-                }else{
-
+                } else {
+                  AlertDialog.show({ message: response.message + ':' + response.data })
                 }
-
 
               })
           }.width('90%').height(50).margin({ top: 30 })

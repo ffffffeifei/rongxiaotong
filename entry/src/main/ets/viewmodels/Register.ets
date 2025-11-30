@@ -2,10 +2,9 @@ export interface IRegisterResponse {
   flag: boolean;
   code: number;
   message: string;
-  data: string;
+  data: null;
 }
-
-export interface IRegister {
+export  interface IRegister {
   avatar: string;
   nickName: string;
   password: string;

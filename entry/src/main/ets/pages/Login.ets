@@ -4,7 +4,7 @@ import { ILoginResponse, IPostData } from '../viewmodels/Auth';
 
 @Entry
 @Component
-struct LoginPage {
+struct Login {
   @State username: string = 'expert';
   @State password: string = 'qst123456'
 
@@ -82,40 +82,38 @@ struct LoginPage {
               .fontColor(Color.Grey)
               .fontSize(16)
               .onClick(async () => {
-                //1.检验
-                if(this.username.trim() == ''){
-                  AlertDialog.show({message: '用户名不能为空'});
+                //1. 如果要严谨一点,则需要提前校验用户名或者密码的合法性
+                if (this.username.trim() == '') {
+                  AlertDialog.show({ message: '用户名不能为空' });
                   return;
                 }
 
-                if(this.password.trim() == ''){
-                  AlertDialog.show({message: '密码不能为空'});
+                if (this.password.trim() == '') {
+                  AlertDialog.show({ message: '密码不能为空' });
                   return;
                 }
-                //2.调用登陆接口（传递用户输入的用户名和密码）
-                const path = '/user/login'
 
+                //2. 调用登录接口(传递用户输入的用户名和密码)
+                const path = '/user/login';
                 const response = await loginApi<ILoginResponse, IPostData>(path, {
                   username: this.username,
                   password: this.password
                 });
 
                 console.log('login-data', JSON.stringify(response));
-
-
-                //response.flag
+                // response.flag
                 if(response.code == 20000){
-                  //3.在客户端存储登陆的凭证，然后前往个人中心或首页
-                  //由于app 用户可能手工的上划关闭，token就会失效，因此我们需要把token设置为 持久存储
+                  // 3. 在客户端存储登录的凭证,然后在前往个人中心(首页)
+                  // 由于 app 用户可能手工的上划关闭,这样 token 就失效, 因此我们需要把 token 设置为 持久存储
+                  // 该如何实现?
                   AppStorage.setOrCreate('token', response.data);
                   router.pushUrl({
                     url: 'pages/Index'
                   })
-                }else {
-                  //3.1用户信息不正确
+                }else{
+                  // 3.1 用户信息不正确
                   AlertDialog.show({message: response.message});
                 }
-
 
               })
           }.width('80%').height(50).margin({ top: 40 })
@@ -129,7 +127,8 @@ struct LoginPage {
             Text("快速注册").fontSize(14).margin({ right: 10 })
               .onClick(() => {
                 router.pushUrl({
-                  url: "pages/Register" })
+                  url: 'pages/Register'
+                })
               })
           }.width('90%').height(30).margin({ top: 30 }).justifyContent(FlexAlign.SpaceBetween)
         }

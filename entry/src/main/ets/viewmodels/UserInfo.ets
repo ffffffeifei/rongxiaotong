@@ -1,11 +1,11 @@
-export interface IUserInfoResponse {
+export  interface IUserInfoResponse {
   flag: boolean;
   code: number;
   message: string;
   data: IUserInfo;
 }
 
-export interface IUserInfo {
+export  interface IUserInfo {
   userName: string;
   password: string;
   nickName: string;
@@ -20,7 +20,6 @@ export interface IUserInfo {
   credit: number;
   avatar: string;
 }
-
 export class IUserInfoResponseModel implements IUserInfoResponse {
   flag: boolean = false
   code: number = 0
