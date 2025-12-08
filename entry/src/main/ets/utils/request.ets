@@ -1,23 +1,21 @@
-import http from '@ohos.net.http';
+//完成网络请求的封装
+import { http } from "@kit.NetworkKit";
 
-const BASE_URL = 'http://172.20.10.2:9090';
-// const BASE_URL = 'http://www.shop.com';
-
-/**
- * 该工具函数完成 get 请求
+const BASE_URL = '10.253.151.75:9090'
+/*
+该函数完成 get 请求
  */
 export const get = <T> (url: string): Promise<T> => {
-
   const xhr = http.createHttp();
 
-  // 返回的对象就是一个 Promise 对象
-  const p = xhr.request(BASE_URL + url, { method: http.RequestMethod.GET });
+  //返回的对象就是一个Promise对象
+  const p = xhr.request(BASE_URL + url, { method: http.RequestMethod.GET});
 
-  //  Promise 对象 then 方法可以获取到结果
-  //  res 参数就是响应信息 res.result 就是接口返回的数据 json 格式的数据
+  //Promise 对象 then 方法可以获取到结果
+  //res 对象就是响应信息 res.result 就是接口返回的数据 json 格式的数据
 
-  // then 方法返回的又是一个 Promise对象,并且这个对象里面有 T 这个类型的数据
+  // then 方法返回的是
   return p.then((res) => {
-    return JSON.parse( res.result as string ) as T;
-  });
+    return JSON.parse(res.result as string) as T;
+  })
 }

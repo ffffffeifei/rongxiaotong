@@ -5,7 +5,6 @@ export interface IAddCartResponse {
   data: null;
 }
 
-
 export interface ICartListResponse {
   flag: boolean;
   code: number;
@@ -23,7 +22,6 @@ export interface ICartItem {
   ownName: string;
   count: number;
 }
-
 
 export interface IUpdateCartResponse {
   flag: boolean;

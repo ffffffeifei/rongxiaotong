@@ -1,14 +1,9 @@
 {
   "src": [
     "pages/Index",
-    "pages/Demo1",
-    "pages/Demo2",
     "pages/Detail",
     "pages/NetPage",
     "pages/Login",
-    "pages/LoginPage",
-    "pages/Demo03Page",
-    "pages/Demo04",
     "pages/Register",
     "pages/CartPage"
   ]
