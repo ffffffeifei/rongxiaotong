@@ -33,7 +33,7 @@ struct Detail {
 
   getGoodsDetailByIdApi() {
     const xhr = http.createHttp();
-    const url = `http://10.253.152.116:9090/order/selectById/${this.gid}`;
+    const url = `http://172.20.10.2:9090/order/selectById/${this.gid}`;
 
     xhr.request(url, {
       method: http.RequestMethod.GET,

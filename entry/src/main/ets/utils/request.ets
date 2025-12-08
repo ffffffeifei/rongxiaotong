@@ -1,6 +1,6 @@
 import http from '@ohos.net.http';
 
-const BASE_URL = 'http://10.253.152.116:9090';
+const BASE_URL = 'http://172.20.10.2:9090';
 // const BASE_URL = 'http://www.shop.com';
 
 /**

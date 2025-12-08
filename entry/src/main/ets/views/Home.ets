@@ -37,7 +37,7 @@ export default struct Home {
   getGoodsListApi() {
 
     const xhr = http.createHttp();
-    const url = 'http://10.253.152.116:9090/order/All/1';
+    const url = 'http://172.20.10.2:9090/order/All/1';
 
     xhr.request(url, {
       method: http.RequestMethod.GET,
