@@ -21,7 +21,7 @@ export default struct Home {
   // 该接口返回的商品信息,存在两种类型的商品,一种是卖的商品(卖家) 一种是求购信息(买家)
   getGoodsListApi() {
     const xhr = http.createHttp();
-    const url = 'http://10.253.151.75:9090/order/All/1';
+    const url = 'http://172.20.10.2:9090/order/All/1';
 
     xhr.request(url, {
       method: http.RequestMethod.GET,
@@ -119,7 +119,7 @@ export default struct Home {
           Image($r('app.media.icon3')).width(70).aspectRatio(1).margin({ bottom: 10 })
           Text('农业知识').fontSize(14)
         }.onClick(() => { //添加到KnowledgePage的跳转
-          //router.pushUrl({ url: "pages/KnowledgePage" })
+          router.pushUrl({ url: 'pages/KnowledgeList' })
         })
 
         Column() {
@@ -186,7 +186,6 @@ export default struct Home {
               //console.log('click-data...')
               //url必须合法且存在
               //2.pages必须是由entry修饰,并且在resources/base/profile/main_pages.json里有页面信息
-
               router.pushUrl({
               //  url: 'pages/GoodsInfoPage',
               url: 'pages/Detail',

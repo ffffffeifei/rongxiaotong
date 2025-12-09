@@ -5,6 +5,8 @@
     "pages/NetPage",
     "pages/Login",
     "pages/Register",
-    "pages/CartPage"
+    "pages/CartPage",
+    "pages/KnowledgeList",
+    "pages/KnowledgeDetail"
   ]
 }
