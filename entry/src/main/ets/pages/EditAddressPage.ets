@@ -2,9 +2,10 @@ import router from '@ohos.router'
 import http from '@ohos.net.http';
 import promptAction from '@ohos.promptAction';
 import { addAddress, editAddress } from '../apis/AddressApi';
-import { Address, TypeItem } from '../viewmodels/Address';
+import { Address } from '../viewmodels/Address';
 import { Datas } from '../viewmodels/Cart';
 import { BusinessError } from '@ohos.base';
+import { TypeItem } from '../viewmodels/Goods';
 
 @Entry
 @Component
@@ -44,7 +45,6 @@ struct EditAddressPage {
                   primaryButton: {
                     value: '取消',
                     action: () => {
-
                     }
                   },
                   secondaryButton: {
@@ -186,7 +186,7 @@ struct EditAddressPage {
                       duration: 1000,
                     });
                     setTimeout(() => {
-                      router.replaceUrl({ url: 'pages/ShowAddressPage' })
+                      router.replaceUrl({ url: 'pages/AddressPage' })
                     }, 1000)
                   } else {
                     promptAction.showToast({
@@ -211,7 +211,7 @@ struct EditAddressPage {
                       duration: 1000,
                     });
                     setTimeout(() => {
-                      router.replaceUrl({ url: 'pages/ShowAddressPage' })
+                      router.replaceUrl({ url: 'pages/AddressPage' })
                     }, 1000)
                   } else {
                     promptAction.showToast({

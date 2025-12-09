@@ -23,7 +23,6 @@
     "pages/MyBuysPage",
     "pages/MySellsPage",
     "pages/MyGoodsPage",
-    "pages/admin/ShowUsersPage",
-    "pages/admin/UserDetailPage"
+    "pages/finance/RecommendPage"
   ]
 }

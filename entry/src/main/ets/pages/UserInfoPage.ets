@@ -103,11 +103,11 @@ struct UserInfoPage {
   }
 
   aboutToAppear() {
-    this.resultMsg = `http://106.52.75.114/file/${this.info.avatar}`
+    this.resultMsg = `http://106.52.75.114/file/user/${this.info.avatar}`
   }
 
   onPageShow() {
-    this.resultMsg = `http://106.52.75.114/file/${this.info.avatar}`
+    this.resultMsg = `http://106.52.75.114/file/user/${this.info.avatar}`
   }
 
   build() {

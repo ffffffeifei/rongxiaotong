@@ -459,7 +459,7 @@ export struct MyInfo {
               if (!this.token) {
                 promptAction.showToast({ message: "请先登录！", duration: 2000 })
               } else {
-                router.pushUrl({ url: 'pages/finance/RecommendRzrPage' })
+                router.pushUrl({ url: 'pages/finance/RecommendPage' })
               }
             })
           }
