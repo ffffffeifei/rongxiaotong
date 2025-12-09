@@ -166,7 +166,6 @@ struct MyGoodsPage {
                         .fontColor(Color.Blue)
                         .fontSize(14)
                         .onClick(() => {
-                          // TODO: 跳转到编辑页面
                           promptAction.showToast({ message: '编辑功能待开发' });
                         })
                       
