@@ -20,3 +20,8 @@ export interface Datas<T> {
   message: string
   data?: T
 }
+
+export class UploadBody{
+  headers:object|null =null
+  body:string=""
+}

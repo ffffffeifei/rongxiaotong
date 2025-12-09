@@ -67,6 +67,7 @@ export default struct Cart {
   userId: string = '';
   @State
   selectAddressIndex: number = 0;
+
   @StorageProp('token') token: string = ''
   //使用@Watch进行监听
   @Prop @Watch('onPageVisibilityChange') pageVisible: boolean=false;
@@ -241,7 +242,7 @@ export default struct Cart {
         this.selectOperation(item, index)
       })
 
-      Image('http://106.52.75.114/file/order/0cb58391ab754653abe7958c6b4febc4.jpg').width(90)
+      Image('http://106.52.75.114/file/order/'+ item.picture).width(90)
         .border({ width: 0.5, color: '#CFCFCF', radius: 5 })
         .margin({ top: 8, bottom: 8, right: 8 })
       Column() {
@@ -321,7 +322,7 @@ export default struct Cart {
                       this.show = true
                     })
                 }else{
-                  Text("无默认收货地址信息，请先添加收货地址")
+                  Text("无默认收货地址信息")
                     .fontSize(15)
                 }
               }.margin({
@@ -446,11 +447,12 @@ export default struct Cart {
                 .borderRadius(20)
                 .margin({ left: 10 })
                 .onClick(() => {
-                  if (this.defaultAddress === null) {
+                  if (this.defaultAddress === null || this.defaultAddress.id === 0) {
                     promptAction.showToast({
                       message: '请先创建默认收货地址',
                       duration: 2000
                     })
+                    return;
                   } else {
                     let buyItems: ICartItem[] = []
                     let noBuyItems: ICartItem[] = []
@@ -465,7 +467,7 @@ export default struct Cart {
                     let userId = this.defaultAddress.id;
                     buyGoods(userId, this.totalPrice, buyItems).then((res) => {
                       let data = (JSON.parse(res.result.toString())) as Datas<ICartItem>
-                      if (data.code = 20000) {
+                      if (data.code === 20000) {
                         this.cartList = noBuyItems;
                         router.replaceUrl({ url: 'pages/BuyResultPage' })
                       }

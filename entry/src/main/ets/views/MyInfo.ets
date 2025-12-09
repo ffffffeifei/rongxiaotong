@@ -35,7 +35,7 @@ export struct MyInfo {
     avatar: '',
   });
 
-  @State role: string = 'admin';
+  @State role: string = 'user';
 
   async aboutToAppear() {
     this.token = AppStorage.get<string>('token') as string;
@@ -169,7 +169,7 @@ export struct MyInfo {
               promptAction.showToast({ message: "请先登录！", duration: 2000 })
             } else {
               //添加跳转至个人中心购买商品列表
-              router.pushUrl({ url: 'pages/info/MyBuysPage' })
+              router.pushUrl({ url: 'pages/MyBuysPage' })
             }
           })
           .justifyContent(FlexAlign.Center)
@@ -183,7 +183,7 @@ export struct MyInfo {
             if (!this.token) {
               promptAction.showToast({ message: "请先登录！", duration: 2000 })
             } else {
-              router.pushUrl({ url: 'pages/info/MySellsPage' })
+              router.pushUrl({ url: 'pages/MySellsPage' })
             }
           })
           .justifyContent(FlexAlign.Center)
@@ -209,7 +209,7 @@ export struct MyInfo {
             Text('我的问答').fontColor('#666666').fontSize(14).height(25)
           }
           .onClick(() => {
-            router.pushUrl({ url: "pages/info/expert/ExpertQustionAllPage" })
+            router.pushUrl({ url: "pages/expert/ExpertQustionAllPage" })
           })
           .justifyContent(FlexAlign.Center)
 
@@ -234,7 +234,7 @@ export struct MyInfo {
             if (!this.token) {
               promptAction.showToast({ message: "请先登录！", duration: 2000 })
             } else {
-              router.pushUrl({ url: 'pages/info/expert/ExpertKnowledgePage' })
+              router.pushUrl({ url: 'pages/expert/ExpertKnowledgePage' })
             }
           })
           .justifyContent(FlexAlign.Center)
@@ -345,7 +345,7 @@ export struct MyInfo {
               if (!this.token) {
                 promptAction.showToast({ message: "请先登录！", duration: 2000 })
               } else {
-                router.pushUrl({ url: 'pages/ShowAddressPage', params: { type: 'goods' } })
+                router.pushUrl({ url: 'pages/AddressPage', params: { type: 'goods' } })
               }
             })
             .width('100%').height(55).padding({ left: 20, right: 20 })

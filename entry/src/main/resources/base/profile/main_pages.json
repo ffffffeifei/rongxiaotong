@@ -5,13 +5,22 @@
     "pages/NetPage",
     "pages/Login",
     "pages/Register",
-    "pages/CartPage",
     "pages/ExpertPage",
     "pages/ExpertQuestionPage",
     "pages/ExpertReservePage",
     "pages/KnowledgeList",
     "pages/KnowledgeDetail",
+    "pages/BuyResultPage",
+    "pages/UserInfoPage",
+    "pages/EditPage",
+    "pages/UpdatePwPage",
     "pages/GoodsPage",
-    "pages/MyGoodsPage"
+    "pages/expert/ExpertKnowledgePage",
+    "pages/expert/ExpertKnowledgeInfoPage",
+    "pages/AddressPage",
+    "pages/EditAddressPage",
+    "pages/expert/ExpertKnowledgeEditPage",
+    "pages/MyBuysPage",
+    "pages/MySellsPage"
   ]
 }
