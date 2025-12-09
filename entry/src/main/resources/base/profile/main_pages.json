@@ -10,6 +10,7 @@
     "pages/ExpertQuestionPage",
     "pages/ExpertReservePage",
     "pages/KnowledgeList",
-    "pages/KnowledgeDetail"
+    "pages/KnowledgeDetail",
+    "pages/GoodsPage"
   ]
 }
