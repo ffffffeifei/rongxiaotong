@@ -23,4 +23,41 @@ export function getGoodsByParam(keyword: string, pn: number) {
   return HttpManager.getInstance().request(url, options)
 }
 
+// 删除订单
+export function deleteOrder(orderId: string) {
+  let url = `${baseUrl}/order/delete/${orderId}`
+  let token = AppStorage.get<string>('token') || '';
+  let options: http.HttpRequestOptions = {
+    method: RequestMethod.DELETE,
+    header: {
+      'Authorization': token
+    }
+  }
+  return HttpManager.getInstance().request(url, options)
+}
 
+// 获取我卖的（商品货源）
+export function getMySells(pn: number) {
+  let url = `${baseUrl}/order/getMySells/${pn}`
+  let token = AppStorage.get<string>('token') || '';
+  let options: http.HttpRequestOptions = {
+    method: RequestMethod.GET,
+    header: {
+      'Authorization': token
+    }
+  }
+  return HttpManager.getInstance().request(url, options)
+}
+
+// 获取我买的（求购需求）
+export function getMyBuys(pn: number) {
+  let url = `${baseUrl}/order/getMyBuys/${pn}`
+  let token = AppStorage.get<string>('token') || '';
+  let options: http.HttpRequestOptions = {
+    method: RequestMethod.GET,
+    header: {
+      'Authorization': token
+    }
+  }
+  return HttpManager.getInstance().request(url, options)
+}

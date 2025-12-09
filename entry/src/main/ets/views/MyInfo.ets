@@ -410,7 +410,7 @@ export struct MyInfo {
               Image($r('app.media.chevron_right')).width(16).width(16)
             }.width('100%').height(55).padding({ left: 20, right: 20 })
             .onClick(()=>{
-              router.pushUrl({url:'pages/MyGoodsPage',params:{type:'goods'}})
+              router.pushUrl({url:'pages/MyGoodsPage',params:{type:'goods', manage: true}})
             })
           }
           ListItem() {
@@ -426,7 +426,7 @@ export struct MyInfo {
               Image($r('app.media.chevron_right')).width(16).width(16)
             }.width('100%').height(55).padding({ left: 20, right: 20 })
             .onClick(()=>{
-              router.pushUrl({url:'pages/MyGoodsPage',params:{type:'needs'}})
+              router.pushUrl({url:'pages/MyGoodsPage',params:{type:'needs', manage: true}})
             })
           }
         }.backgroundColor('#ffffff')
