@@ -44,7 +44,7 @@ struct KnowledgeList {
         .borderRadius(8)
         .objectFit(ImageFit.Cover)
         .margin({ right: 12 })
-        .alt($r('app.media.icon'))
+        .alt($r('app.media.img_3'))
 
       Column() {
         Text(item.title)

@@ -8,6 +8,8 @@
     "pages/CartPage",
     "pages/ExpertPage",
     "pages/ExpertQuestionPage",
-    "pages/ExpertReservePage"
+    "pages/ExpertReservePage",
+    "pages/KnowledgeList",
+    "pages/KnowledgeDetail"
   ]
 }

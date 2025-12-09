@@ -122,7 +122,7 @@ export default struct Home {
           Image($r('app.media.icon3')).width(70).aspectRatio(1).margin({ bottom: 10 })
           Text('农业知识').fontSize(14)
         }.onClick(() => { //添加到KnowledgePage的跳转
-          //router.pushUrl({ url: "pages/KnowledgePage" })
+          router.pushUrl({ url: "pages/KnowledgeList" })
         })
 
         Column() {

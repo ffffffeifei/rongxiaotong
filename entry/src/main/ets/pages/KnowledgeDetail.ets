@@ -85,7 +85,7 @@ struct KnowledgeDetail {
           .height(280)
           .margin({ top: 12 })
           .borderRadius(10)
-          .alt($r('app.media.icon'))
+          .alt($r('app.media.img_3'))
 
         Text(this.info.content)
           .fontSize(14)
