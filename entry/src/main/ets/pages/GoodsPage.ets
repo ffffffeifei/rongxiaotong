@@ -1,6 +1,5 @@
 import router from '@ohos.router'
 import { BusinessError } from '@ohos.base';
-import { baseUrl } from '../apis/BaseData';
 import { getGoods } from '../apis/GoodsApi';
 import { Datas, Goods, TypeItem, GoodItem } from '../viewmodels/Goods';
 
