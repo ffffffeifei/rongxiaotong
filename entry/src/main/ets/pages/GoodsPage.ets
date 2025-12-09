@@ -3,7 +3,7 @@ import { BusinessError } from '@ohos.base';
 
 import { baseUrl } from '../apis/BaseData';
 import { getGoods } from '../apis/GoodsApi';
-import { Goods, TypeItem } from '../viewmodels/Goods';
+import { Datas, Goods, TypeItem, GoodItem } from '../viewmodels/Goods';
 
 @Entry
 @Component
