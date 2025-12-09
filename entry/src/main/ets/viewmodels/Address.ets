@@ -6,3 +6,8 @@ export class Address {
   addressDetail: string = ''
   isDefault: boolean = true
 }
+
+export interface TypeItem<T> {
+  type: string
+  item:T
+}

@@ -345,7 +345,7 @@ export struct MyInfo {
               if (!this.token) {
                 promptAction.showToast({ message: "请先登录！", duration: 2000 })
               } else {
-                router.pushUrl({ url: 'pages/ShowAddressPage', params: { type: 'goods' } })
+                router.pushUrl({ url: 'pages/AddressPage', params: { type: 'goods' } })
               }
             })
             .width('100%').height(55).padding({ left: 20, right: 20 })
