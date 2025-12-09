@@ -1,6 +1,10 @@
-import { ICartItem, ICartListResponse, IDelResponse, IUpdateCartResponse } from "../viewmodels/Cart";
+import { ICartItem, ICartListResponse, IDelResponse, IUpdateCartResponse, IAddCartResponse, Datas } from "../viewmodels/Cart";
 import { delCart, getCartList, updateCart } from "../apis/cart";
 import { router } from "@kit.ArkUI";
+import { IGoods } from "../viewmodels/Detail";
+import { Address } from "../viewmodels/Address";
+import promptAction from '@ohos.promptAction';
+import { buyGoods, deleteCarGoods, getAllAddress, getCarInfoList, getDefaultAddress, updateCarGoodsInfo } from '../apis/CartApi';
 
 @Component
 export default struct Cart {
@@ -18,7 +22,7 @@ export default struct Cart {
 
   // 商品列表长度
   @State
-  ItemLength: number = 0;
+  itemLength: number = 0;
 
   // 默认收货地址
   @State
@@ -52,7 +56,7 @@ export default struct Cart {
 
   //控制显示完成和编辑
   @State
-  isFlag: boolean = true;
+  isEdit: boolean = true;
 
   // 选中的总数
   @State
@@ -65,11 +69,14 @@ export default struct Cart {
   selectAddressIndex: number = 0;
   @StorageProp('token') token: string = ''
   //使用@Watch进行监听
-  @Link @Watch('onPageVisibilityChange') pageVisible: boolean;
+  @Prop @Watch('onPageVisibilityChange') pageVisible: boolean=false;
 
+  //页面可见性变化时重新加载数据
   onPageVisibilityChange() {
-    this.getCarInfo()
-    this.getAddress()
+    if(this.isLogin) {
+      this.getUserCartList();
+      this.getAddress();
+    }
   }
 
   //获取购物车列表信息（页面初始化时触发）
@@ -82,32 +89,156 @@ export default struct Cart {
     if(token) {
       this.isLogin = true;
       this.getUserCartList();
+      this.getAddress();
     } else {
       this.isLogin = false;
     }
-
   }
 
   async getUserCartList(){
-    const response = await getCartList<ICartListResponse>();
-    if(response.flag){
+    getCarInfoList().then((res) => {
+      let datas = JSON.parse(res.result.toString()) as Datas<ICartItem[]>
+      if (datas.data !== null && datas.data !== undefined) {
+        let carData = datas!.data
+        if (carData !== undefined) {
+          carData.forEach((item) => {
+            this.cartList.push(item)
+          })
+        }
+      }
+      this.itemLength = this.cartList.length
+      this.cartList.forEach(item => {
+        let a = item
+      })
+      let data = this.cartList
+    })
+  }
 
+  // 获取默认地址和所有地址
+  getAddress() {
+    //获取默认地址
+    getDefaultAddress().then((res) => {
+      let datas = JSON.parse(res.result.toString()) as Datas<Address>
+      let address = datas.data
+      if (address !== null && address !== undefined) {
+        this.defaultAddress = address
+      }
+    })
+    //获取所有地址
+    getAllAddress().then((res) => {
+      let datas = JSON.parse(res.result.toString()) as Datas<Address[]>
+      let list = datas.data
+      if (list !== null && list !== undefined) {
+        for (let item of list) {
+          this.addresses.push(item)
+        }
+      }
+    })
+  }
 
-    }else{
-      AlertDialog.show({message: response.message + ':' + response.data});
+  //处理地址数据
+  showAddress(str: string) {
+    let n = str.length
+    if (n > 15) {
+      return str.substring(0, 15) + '...'
     }
+    return str;
+
+  }
+
+  //转化对象
+  selectOperation(item: ICartItem, index: number) {
+    this.cartList.splice(index, 1, item)
+    this.calculateTotalPrice()
+  }
+
+  // 计算合计
+  calculateTotalPrice() {
+    let total = 0
+    this.selectedCount = 0
+    for (const item of this.cartList) {
+      if (item.isSelected) {
+        this.selectedCount++
+        total += parseFloat(item.price) * parseInt(item.count.toString())
+      }
+    }
+    this.totalPrice = total
+    this.isAllSelected = this.selectedCount === this.cartList.length
+  }
+
+  // 加/减操作
+  addOrSubtractOperation(item: ICartItem, index: number, type: -1 | 1) {
+    if (item.count == 1 && type === -1) {
+      return
+    }
+    item.count += type
+    //替换元素
+    this.cartList.splice(index, 1, item)
+    this.calculateTotalPrice()
+    this.updateCarGoodsNum(item);
+  }
+
+  //修改商品的购买数量
+  updateCarGoodsNum(item: ICartItem) {
+    updateCarGoodsInfo(item.shoppingId, item.count).then((res) => {
+      console.info("=============data=====", JSON.stringify(res))
+    })
+  }
+
+  //删除操作
+  doDeleteGoods() {
+    AlertDialog.show({
+      title: '提示',
+      message: this.isAllSelected ? '清空购物车？' : '删除已选中的商品？',
+      primaryButton: {
+        value: '取消',
+        action: () => {
+          console.info('Callback when the second button is clicked')
+        }
+      },
+      secondaryButton: {
+        value: '确定',
+        action: async () => {
+          //提交后端删除数据
+          for (let item of this.cartList) {
+            if (item.isSelected) {
+              this.selectedCount = 0
+              //异步操作
+              await deleteCarGoods(item.shoppingId)
+            }
+          }
+          if (this.isAllSelected) {
+            this.cartList = []
+            this.totalPrice = 0
+            this.isAllSelected = false
+            this.getUserCartList()
+          } else {
+            const newArray: ICartItem[] = []
+            for (const item of this.cartList) {
+              if (!item.isSelected) {
+                newArray.push(item)
+              }
+            }
+            this.cartList = newArray
+            this.calculateTotalPrice()
+          }
+        }
+      }
+    });
   }
 
   // 商品详情页
   @Builder
-  GoodsItem() {
+  GoodsItem(item: ICartItem, index: number) {
     // 是否选中，当点击时选中或者取消选中
     Row() {
       Row() {
-        Image( 1 > 2 ? $r('app.media.selected_on') : $r('app.media.selected_off'))
+        Image( item.isSelected ? $r('app.media.selected_on') : $r('app.media.selected_off'))
           .width(20).height(20)
       }.width(45).height('100%').justifyContent(FlexAlign.Center)
       .onClick(() => {
+        item.isSelected = !item.isSelected
+        this.selectOperation(item, index)
       })
 
       Image('http://106.52.75.114/file/order/0cb58391ab754653abe7958c6b4febc4.jpg').width(90)
@@ -115,7 +246,7 @@ export default struct Cart {
         .margin({ top: 8, bottom: 8, right: 8 })
       Column() {
         Text(item.title).fontSize(15).fontColor('#ff323232')
-        Text(item.contnet)
+        Text(item.content)
           .fontSize(13)
           .fontColor('#ff6a6a6a')
           .borderRadius(5)
@@ -147,6 +278,7 @@ export default struct Cart {
               .fontSize(13)
               .fontColor('#484848')
               .textAlign(TextAlign.Center)
+
             Divider().strokeWidth(1).color('#a1a1a1').vertical(true).height(18)
             Text('＋')
               .fontColor('#484848')
@@ -168,13 +300,12 @@ export default struct Cart {
     }.width('100%').height(120).backgroundColor(Color.White).margin({ bottom: 5 })
   }
 
-
   build() {
-    Scroll() {
+    Column() {
       if(this.isLogin){
         if(this.cartList.length > 0){
           Column() {
-            Text("购物车")
+            Text('购物车')
               .width('100%')
               .height('40%')
               .fontSize(20)
@@ -182,64 +313,188 @@ export default struct Cart {
               .textAlign(TextAlign.Center)
             Row() {
               Row() {
-
-              }
-            }
-            ForEach(this.cartList, (item: ICartItem, index: number) => {
-              Column() {
-                Text('商品名称：' + item.title);
-                Text('商品的价格：￥：' + item.price);
-                Button('+')
-                  .onClick(async () => {
-                    item.count++;
-                    if (item.count > 100) {
-                      AlertDialog.show({ message: '最大的购买容量为99' });
-                      return;
-                    }
-                    const response = await updateCart<IUpdateCartResponse>(item.shoppingId, item.count)
-                    if (response.flag) {
-                      //更新一下购物车信息
-                      this.getUserCartList()
-                    } else {
-                      AlertDialog.show({ message: response.message + ':' + response.data })
-                    }
-                  })
-                Text('数量：' + item.count);
-                Button('-')
-                  .onClick(async () => {
-                    item.count--;
-                    if (item.count < 1) {
-                      AlertDialog.show({ message: '最少购买1件' });
-                      return;
-                    }
-                    const response = await updateCart<IUpdateCartResponse>(item.shoppingId, item.count)
-                    if (response.flag) {
-                      //更新一下购物车信息
-                      this.getUserCartList();
-                    } else {
-                      AlertDialog.show({ message: response.message + ':' + response.data })
-                    }
-                  })
-
-
-                Button('删除')
-                  .onClick(async () => {
-                    const response = await delCart<IDelResponse>(item.shoppingId);
-                    if (response.flag) {
-                      this.getUserCartList();
-                    } else {
-                      AlertDialog.show({ message: response.data + ':' + response.message })
-                    }
-                  });
+                if (this.defaultAddress !== null && this.defaultAddress != undefined &&this.defaultAddress.id!=0) {
+                  Image($r('app.media.dingwei')).width(15).aspectRatio(1).margin({ left: 0, right: 5 })
+                  Text(this.showAddress(this.defaultAddress.addressDetail))
+                    .fontSize(15)
+                    .onClick(() => {
+                      this.show = true
+                    })
+                }else{
+                  Text("无默认收货地址信息，请先添加收货地址")
+                    .fontSize(15)
+                }
               }.margin({
-                top: 10,
-                bottom: 10
+                left: 5
               })
-              .border({ width: 2, color: '#ccc' })
+
+              Blank()
+              Image($r('app.media.edit2')).width(15).aspectRatio(1).margin({ left: 0, right: 5 })
+              Text(this.isEdit ? '编辑' : '完成').fontSize(16).fontColor('#17e198')
+                .onClick(() => {
+                  this.isEdit = !this.isEdit;
+                })
+
+            }.height('60%').width('100%')
+            .padding({ left: 0, right: 20 })
+            .backgroundColor('#f3f3f3')
+          }
+          .height("12%")
+
+          Stack() {
+            Column() {
+              Row() {
+                Text("共 " + this.cartList.length + " 种").margin({ left: 20 }).width('100%')
+                  .fontSize(17)
+              }.height(50).backgroundColor('rgba(255,255,255,0.5)')
+              .margin({ bottom: 5 })
+
+              List() {
+                ForEach(this.cartList, (item: ICartItem, index: number) => {
+                  ListItem() {
+                    this.GoodsItem(item, index)
+                  }
+                  .shadow(ShadowStyle.OUTER_DEFAULT_XS) //设置阴影
+                })
+              }
+              .height('70%')
+              .layoutWeight(1)
+              .onAppear(() => {
+
+              })
+              .visibility(this.show ? Visibility.Hidden : Visibility.Visible)
+
+
+              //显示用户地址
+              Panel(this.show) {
+                Column() {
+                  Text('更换地址').height(50)
+                  Divider()
+                  List() {
+                    ForEach(this.addresses, (item: Address, index) => {
+                      ListItem() {
+                        Row() {
+                          Radio({ value: item.id.toString(), group: 'addgroup' }).checked(item.isDefault)
+                            .onChange((isChecked: boolean) => {
+                              if (isChecked) {
+                                this.selectAddressIndex = index;
+                              }
+                            })
+                          Text(item.addressDetail)
+                          Text(item.phone)
+                        }.width('100%').height(50)
+                      }.padding(10)
+                    })
+                  }
+
+                  Button("选择地址", { type: ButtonType.Normal })
+                    .width('90%')
+                    .onClick(() => {
+                      this.defaultAddress = this.addresses[this.selectAddressIndex];
+                      this.show = false;
+                    })
+                    .borderRadius(10)
+                    .height(40)
+                    .margin({ top: 20 })
+                }
+              }
+              .type(PanelType.Foldable)
+              .mode(PanelMode.Half)
+              //.dragBar(true) // 默认开启
+              // .halfHeight(900) // 默认一半
+              .fullHeight(700)
+              .onChange((width: number, height: number, mode: PanelMode) => {
+                console.info(`width:${width},height:${height},mode:${mode}`)
+              })
+            }
+
+          }.padding({ bottom: 70 })
+          .height('75%')
+
+          Row() {
+            Row() {
+              Image(this.isAllSelected ? $r('app.media.selected_on') : $r('app.media.selected_off'))
+                .width(22)
+                .height(22)
+              Text('全选').fontSize(15).margin({ left: 5, top: 3 })
+            }.onClick(() => {
+              let temp = this.cartList;
+              this.cartList = [];
+              this.isAllSelected = !this.isAllSelected
+              for (const item of temp) {
+                item.isSelected = this.isAllSelected
+                this.cartList.push(item)
+              }
+              this.calculateTotalPrice()
             })
 
+            Blank()
+            if (this.totalPrice > 0 && this.isEdit) {
+              Text('合计：').fontSize(15).fontColor('#808080')
+              Text('￥').fontSize(15).fontColor('#dc1c22').baselineOffset(-2)
+              Text('' + this.totalPrice.toFixed(2)).fontSize(15).fontColor('#dc1c22')
+            }
+            if (this.isEdit) {
+              Text(this.selectedCount == 0 ? '结算' : '结算(' + this.selectedCount + ')')
+                .enabled(this.selectedCount == 0 ? false : true)
+                .width(80)
+                .height(32)
+                .backgroundColor('#17e198')
+                .fontColor(Color.White)
+                .fontSize(16)
+                .textAlign(TextAlign.Center)
+                .borderRadius(20)
+                .margin({ left: 10 })
+                .onClick(() => {
+                  if (this.defaultAddress === null) {
+                    promptAction.showToast({
+                      message: '请先创建默认收货地址',
+                      duration: 2000
+                    })
+                  } else {
+                    let buyItems: ICartItem[] = []
+                    let noBuyItems: ICartItem[] = []
+                    this.cartList.forEach((item: ICartItem) => {
+                      let a = item
+                      if (item.isSelected) {
+                        buyItems.push(item)
+                      } else {
+                        noBuyItems.push(item)
+                      }
+                    })
+                    let userId = this.defaultAddress.id;
+                    buyGoods(userId, this.totalPrice, buyItems).then((res) => {
+                      let data = (JSON.parse(res.result.toString())) as Datas<ICartItem>
+                      if (data.code = 20000) {
+                        this.cartList = noBuyItems;
+                        router.replaceUrl({ url: 'pages/BuyResultPage' })
+                      }
+                      promptAction.showToast({
+                        message: data.message,
+                        duration: 2000
+                      })
+                    })
+                  }
+                })
+            } else {
+              Text("删除")
+                .width(80)
+                .height(32)
+                .backgroundColor(Color.White)
+                .fontColor(Color.Gray)
+                .fontSize(15)
+                .textAlign(TextAlign.Center)
+                .borderRadius(20)
+                .onClick(() => {
+                  this.doDeleteGoods();
+                })
+            }
           }
+          .visibility(this.show ? Visibility.Hidden : Visibility.Visible)
           .width('100%')
+          .height('13%')
+          .backgroundColor('rgba(255,255,255,0.2)')
+          .padding({ left: 20, right: 20 })
         } else {
           //已登录 购物车为空
           Column(){

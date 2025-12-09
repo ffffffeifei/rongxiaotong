@@ -1,7 +1,7 @@
 import http from '@ohos.net.http'
 import { HttpManager } from '../util/HttpManager'
 import { RequestMethod } from '../util/RequestOption'
-import { Address } from '../viewmodels/Cart'
+import { Address } from '../viewmodels/Address'
 import { baseUrl } from './BaseData'
 
 //获取收货地址信息
