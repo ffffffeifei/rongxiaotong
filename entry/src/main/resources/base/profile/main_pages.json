@@ -11,6 +11,8 @@
     "pages/ExpertReservePage",
     "pages/KnowledgeList",
     "pages/KnowledgeDetail",
-    "pages/GoodsPage"
+    "pages/GoodsPage",
+    "pages/expert/ExpertKnowledgePage",
+    "pages/expert/ExpertKnowledgeInfoPage"
   ]
 }

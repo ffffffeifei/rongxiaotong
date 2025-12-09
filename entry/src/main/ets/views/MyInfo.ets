@@ -209,7 +209,7 @@ export struct MyInfo {
             Text('我的问答').fontColor('#666666').fontSize(14).height(25)
           }
           .onClick(() => {
-            router.pushUrl({ url: "pages/info/expert/ExpertQustionAllPage" })
+            router.pushUrl({ url: "pages/expert/ExpertQustionAllPage" })
           })
           .justifyContent(FlexAlign.Center)
 
@@ -234,7 +234,7 @@ export struct MyInfo {
             if (!this.token) {
               promptAction.showToast({ message: "请先登录！", duration: 2000 })
             } else {
-              router.pushUrl({ url: 'pages/info/expert/ExpertKnowledgePage' })
+              router.pushUrl({ url: 'pages/expert/ExpertKnowledgePage' })
             }
           })
           .justifyContent(FlexAlign.Center)
