@@ -1,6 +1,5 @@
 import router from '@ohos.router'
 import { BusinessError } from '@ohos.base';
-
 import { baseUrl } from '../apis/BaseData';
 import { getGoods } from '../apis/GoodsApi';
 import { Datas, Goods, TypeItem, GoodItem } from '../viewmodels/Goods';
@@ -11,7 +10,7 @@ struct GoodsPage {
   @State goodsSrc: Goods[] = [];
   @State pageNum: number = 1;
   private scroller: Scroller = new Scroller();
-  @State type: string = '';
+  @State type: string = 'goods';
 
   aboutToAppear() {
     //获取router页面路由传参
@@ -54,12 +53,15 @@ struct GoodsPage {
           Flex({ wrap: FlexWrap.Wrap, justifyContent: FlexAlign.SpaceBetween }) {
             ForEach(this.goodsSrc, (item: Goods, i) => {
               Column() {
-                Image(`${baseUrl}/file/${item.picture}`)
+                Image(`http://106.52.75.114/file/order/${item.picture}`)
                   .width('100%')
                   .height(160)
                   .borderRadius(10)
                 Flex({ direction: FlexDirection.Column }) {
-                  Text(`${item.content}`).height(30).lineHeight(30).fontSize(18)
+                  Text(`${item.content}`)
+                    .height(30)
+                    .lineHeight(30)
+                    .fontSize(18)
                     .maxLines(1)
                     .textOverflow({ overflow: TextOverflow.Clip })
                   Flex({ justifyContent: FlexAlign.SpaceBetween }) {
@@ -75,13 +77,25 @@ struct GoodsPage {
               .borderRadius(10)
               .backgroundColor('#ffffff')
               .opacity(0.8)
-              .shadow({ radius: 5, color: '#f2f2f2', offsetX: 5, offsetY: 5 })
+              .shadow({
+                radius: 5,
+                color: '#f2f2f2',
+                offsetX: 5,
+                offsetY: 5
+              })
               .margin(5)
               .padding(10)
               .onClick(() => { //添加到商品/需求详情的跳转
+                //无法跳转的排查
+                //1.控制台打印
+                //console.log('click-data...')
+                //url必须合法且存在
+                //2.pages必须是由entry修饰,并且在resources/base/profile/main_pages.json里有页面信息
+
                 router.pushUrl({
-                  url: 'pages/GoodsInfoPage',
-                  params: item
+                  //  url: 'pages/GoodsInfoPage',
+                  url: 'pages/Detail',
+                  params: {id: item.orderId}
                 })
               })
             })
