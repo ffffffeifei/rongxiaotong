@@ -35,7 +35,7 @@ export struct MyInfo {
     avatar: '',
   });
 
-  @State role: string = 'admin';
+  @State role: string = 'user';
 
   async aboutToAppear() {
     this.token = AppStorage.get<string>('token') as string;
