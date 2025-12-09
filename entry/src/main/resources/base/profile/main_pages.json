@@ -19,6 +19,8 @@
     "pages/expert/ExpertKnowledgeInfoPage",
     "pages/AddressPage",
     "pages/EditAddressPage",
-    "pages/expert/ExpertKnowledgeEditPage"
+    "pages/expert/ExpertKnowledgeEditPage",
+    "pages/MyBuysPage",
+    "pages/MySellsPage"
   ]
 }

@@ -169,7 +169,7 @@ export struct MyInfo {
               promptAction.showToast({ message: "请先登录！", duration: 2000 })
             } else {
               //添加跳转至个人中心购买商品列表
-              router.pushUrl({ url: 'pages/info/MyBuysPage' })
+              router.pushUrl({ url: 'pages/MyBuysPage' })
             }
           })
           .justifyContent(FlexAlign.Center)
@@ -183,7 +183,7 @@ export struct MyInfo {
             if (!this.token) {
               promptAction.showToast({ message: "请先登录！", duration: 2000 })
             } else {
-              router.pushUrl({ url: 'pages/info/MySellsPage' })
+              router.pushUrl({ url: 'pages/MySellsPage' })
             }
           })
           .justifyContent(FlexAlign.Center)
