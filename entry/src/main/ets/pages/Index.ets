@@ -16,6 +16,7 @@ PersistentStorage.persistProp<string>('token', '');
 @Component
 struct Index {
 
+  @State isPageVisible: boolean = true;
   @State currentIndex: number = 0;
 
   @Builder tabBuilder(title: string, targetIndex: number, selectedImg: Resource, normalImg: Resource) {

@@ -5,6 +5,13 @@ export interface IAddCartResponse {
   data: null;
 }
 
+export interface Datas<T> {
+  flag: boolean
+  code: number
+  message: string
+  data?: T
+}
+
 export interface ICartListResponse {
   flag: boolean;
   code: number;
@@ -21,7 +28,7 @@ export interface ICartItem {
   picture: string;
   ownName: string;
   count: number;
-  isSelected?: boolean;  //选中状态
+  isSelected: boolean;  //选中状态
 }
 
 export interface IUpdateCartResponse {
@@ -38,13 +45,4 @@ export interface IDelResponse {
   data: null;
 }
 
-
-export class Address {
-  id: number = 0
-  ownName: string = ''
-  consignee: string = ''
-  phone: string = ''
-  addressDetail: string = ''
-  isDefault: boolean = true
-}
 
