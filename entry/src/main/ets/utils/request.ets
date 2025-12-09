@@ -1,7 +1,8 @@
 //完成网络请求的封装
 import { http } from "@kit.NetworkKit";
+import { baseUrl } from "../apis/BaseData";
 
-const BASE_URL = '10.253.151.75:9090'
+const BASE_URL = baseUrl
 /*
 该函数完成 get 请求
  */

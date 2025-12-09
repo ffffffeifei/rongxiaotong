@@ -2,6 +2,7 @@ import http from '@ohos.net.http';
 import { IGoodsItem } from '../models/Home';
 import { IGoodsResponse } from '../viewmodels/Home';
 import { router } from '@kit.ArkUI';
+import { baseUrl } from '../apis/BaseData';
 
 //目前做的这些页面，或者是qpp应用 都有路由的概念
 
@@ -21,7 +22,7 @@ export default struct Home {
   // 该接口返回的商品信息,存在两种类型的商品,一种是卖的商品(卖家) 一种是求购信息(买家)
   getGoodsListApi() {
     const xhr = http.createHttp();
-    const url = 'http://10.253.151.75:9090/order/All/1';
+    const url = `${baseUrl}/order/All/1`;
 
     xhr.request(url, {
       method: http.RequestMethod.GET,
@@ -44,7 +45,6 @@ export default struct Home {
   async aboutToAppear() {
     this.initializeImageData()
     this.getGoodsListApi()
-
   }
 
 

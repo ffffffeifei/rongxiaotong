@@ -1,7 +1,8 @@
 import Cart from '../views/Cart';
 import Home from '../views/Home';
 import Mine from '../views/Mine';
-import Searchs from '../views/Searchs';
+import { SearchView } from '../views/Searchs';
+
 
 // 使用 AppStorage.setOrCreate('token', response.data); 存储的值如果需要持久存储,则我们需要使用另外的一个
 // api 做一下持久化的声明即可 PersistentStorage = Persistent(持久\永久) + Storage(存储)
@@ -43,7 +44,7 @@ struct Index {
         // 2. tabBar 不单单只是文字,有的时候,我们需要为其设置图片+文字的布局,该如何实现?
 
         TabContent() {
-          Searchs()
+          SearchView()
         }
         .tabBar(this.tabBuilder('搜索', 1, $r('app.media.icon_tab_search_active'), $r('app.media.icon_tab_search') ))
 
