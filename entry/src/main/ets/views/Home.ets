@@ -3,6 +3,9 @@ import { IGoodsItem } from '../models/Home';
 import { IGoodsResponse } from '../viewmodels/Home';
 import { promptAction, router } from '@kit.ArkUI';
 import { baseUrl } from '../apis/BaseData';
+import { getLocation, getMyIP } from '../apis/CityApi';
+import { Results } from '../viewmodels/Result';
+import { CityInfo } from '../viewmodels/CityInfo';
 
 //目前做的这些页面，或者是qpp应用 都有路由的概念
 
@@ -45,7 +48,12 @@ export default struct Home {
   async aboutToAppear() {
     this.initializeImageData()
     this.getGoodsListApi()
-
+    let resultIP = await getMyIP()
+    let regex: RegExp = new RegExp('\n');
+    let ip = resultIP.result.toString().replace(regex, "");
+    let resultLatLng = await getLocation(ip)
+    let getResult = JSON.parse(resultLatLng.result.toString()) as Results<CityInfo>
+    this.cityName = getResult.result!.cityName
   }
 
 
