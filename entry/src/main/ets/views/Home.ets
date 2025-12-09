@@ -1,7 +1,7 @@
 import http from '@ohos.net.http';
 import { IGoodsItem } from '../models/Home';
 import { IGoodsResponse } from '../viewmodels/Home';
-import { router } from '@kit.ArkUI';
+import { promptAction, router } from '@kit.ArkUI';
 import { baseUrl } from '../apis/BaseData';
 
 //目前做的这些页面，或者是qpp应用 都有路由的概念
@@ -127,9 +127,9 @@ export default struct Home {
           Text('专家指导').fontSize(14)
         }.onClick(() => { //添加到专家模块的跳转
           if (AppStorage.get<string>('token')) {
-            //router.pushUrl({ url: "pages/ExpertPage" })
+            router.pushUrl({ url: "pages/ExpertPage" })
           } else {
-            //promptAction.showToast({ message: "请先登录！", duration: 2000 })
+            promptAction.showToast({ message: "请先登录！", duration: 2000 })
           }
         })
       }.margin({ top: 20, bottom: 20 })

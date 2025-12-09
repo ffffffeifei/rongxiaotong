@@ -2,6 +2,7 @@ import Cart from '../views/Cart';
 import Home from '../views/Home';
 import Mine from '../views/Mine';
 import { SearchView } from '../views/Searchs';
+import { router } from '@kit.ArkUI';
 
 
 // 使用 AppStorage.setOrCreate('token', response.data); 存储的值如果需要持久存储,则我们需要使用另外的一个

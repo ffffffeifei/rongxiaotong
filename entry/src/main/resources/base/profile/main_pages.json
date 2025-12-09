@@ -5,6 +5,9 @@
     "pages/NetPage",
     "pages/Login",
     "pages/Register",
-    "pages/CartPage"
+    "pages/CartPage",
+    "pages/ExpertPage",
+    "pages/ExpertQuestionPage",
+    "pages/ExpertReservePage"
   ]
 }
