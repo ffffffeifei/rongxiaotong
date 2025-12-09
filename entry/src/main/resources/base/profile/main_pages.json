@@ -16,6 +16,7 @@
     "pages/UpdatePwPage",
     "pages/GoodsPage",
     "pages/expert/ExpertKnowledgePage",
-    "pages/expert/ExpertKnowledgeInfoPage"
+    "pages/expert/ExpertKnowledgeInfoPage",
+    "pages/expert/ExpertKnowledgeEditPage"
   ]
 }
