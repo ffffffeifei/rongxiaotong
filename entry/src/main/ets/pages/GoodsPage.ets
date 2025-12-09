@@ -58,20 +58,16 @@ struct GoodsPage {
                   .height(160)
                   .borderRadius(10)
                 Flex({ direction: FlexDirection.Column }) {
-                  Text(item.ownName)
-                    .fontSize(12)
-                    .fontColor(Color.Gray)
-                    .margin({ bottom: 4 })
-
-                  Text(this.type === 'goods' ? item.title : item.content)
+                  Text(`${item.content}`)
                     .height(30)
                     .lineHeight(30)
-                    .fontSize(16)
+                    .fontSize(18)
                     .maxLines(1)
                     .textOverflow({ overflow: TextOverflow.Clip })
-
                   Flex({ justifyContent: FlexAlign.SpaceBetween }) {
                     Text('￥' + item.price).fontColor(Color.Red).height(20).lineHeight(20)
+                    Text(`[${item.ownName}]`).margin({ right: 5 })//通过textOverflow属性控制文本超长处理，textOverflow需配合maxLines一起使用
+                      .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
                   }
                 }
                 .padding(5)
