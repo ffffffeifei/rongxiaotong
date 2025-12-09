@@ -40,15 +40,15 @@ export function updateUserInfo(user: IUserInfo) {
     .request(url, option)
 }
 
-// //删除用户信息
-// export function deleteUserInfo(userName: string) {
-//   let url = `${baseUrl}/user/${userName}`
-//   let option: http.HttpRequestOptions = {
-//     method: RequestMethod.DELETE,
-//     header: {
-//       Authorization: AppStorage.get<string>('token'),
-//     }
-//   }
-//   return HttpManager.getInstance()
-//     .request(url, option)
-// }
+//删除用户信息
+export function deleteUserInfo(userName: string) {
+  let url = `${baseUrl}/user/${userName}`
+  let option: http.HttpRequestOptions = {
+    method: RequestMethod.DELETE,
+    header: {
+      Authorization: AppStorage.get<string>('token'),
+    }
+  }
+  return HttpManager.getInstance()
+    .request(url, option)
+}
