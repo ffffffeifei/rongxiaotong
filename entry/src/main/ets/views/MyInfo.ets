@@ -67,7 +67,7 @@ export struct MyInfo {
 
         Row() {
           if (this.userInfo && this.token) {
-            Image(`${baseUrl}/file/${this.userInfo.avatar}`).width(70).height(70).borderRadius(35)
+            Image(`http://106.52.75.114/file/order/${this.userInfo.avatar}`).width(70).height(70).borderRadius(35)
           } else {
             Image($r('app.media.nologin')).width(70).height(70).borderRadius(35)
           }
@@ -109,7 +109,7 @@ export struct MyInfo {
                 .fontWeight(700)
                 .height(23)
                 .onClick(() => {
-                  router.pushUrl({ url: "pages/LoginPage" })
+                  router.pushUrl({ url: "pages/Login" })
                 })
             }
           }.margin({ left: 17 }).justifyContent(FlexAlign.SpaceBetween).flexGrow(1)
