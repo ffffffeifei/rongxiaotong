@@ -18,7 +18,7 @@ export const addCart = <T>(id: number) : Promise<T> =>{
 }
 
 /*
- * 沟武校和列表接口
+ * 购物车列表接口
  */
 export const getCartList = <T>() : Promise<T> =>{
   const path = `/cart/show`;

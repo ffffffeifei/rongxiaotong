@@ -1,7 +1,8 @@
 import { http } from '@kit.NetworkKit';
 import { JSON } from '@kit.ArkTS';
+import { baseUrl } from './BaseData';
 
-const BASE_URL = 'http://10.253.151.75:9090'
+
 /*
 通过服务器返回数据
 * T专业的术语叫做 泛型（可以理解为 类型的参数化）
@@ -10,6 +11,6 @@ const BASE_URL = 'http://10.253.151.75:9090'
  */
 const getDataApi =  async <T>(url: string) : Promise<T>=> {
   const xhr = http.createHttp();
-  const response = await xhr.request(BASE_URL + url, { method: http.RequestMethod.GET});
+  const response = await xhr.request(baseUrl + url, { method: http.RequestMethod.GET});
   return JSON.parse(response.result as string) as T;
 }

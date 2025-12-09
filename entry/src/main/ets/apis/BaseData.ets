@@ -1,0 +1,1 @@
+export const baseUrl: string = "http://10.14.244.46:9090";

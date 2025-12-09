@@ -4,6 +4,7 @@ import { IDetailResponse, IGoods, IGoodsModel } from '../viewmodels/Detail';
 import App from '@system.app';
 import { addCart } from '../apis/cart';
 import { IAddCartResponse } from '../viewmodels/Cart';
+import { baseUrl } from '../apis/BaseData';
 
 interface IParams {
   id: number
@@ -46,7 +47,7 @@ struct Detail {
   getGoodsDetailByIdApi() {
     const xhr = http.createHttp();
     //接口前缀完全一样，要抽离出来
-    const url = `http://172.20.10.2:9090/order/selectById/${this.gid}`;
+    const url = `${baseUrl}/order/selectById/${this.gid}`;
 
     xhr.request(url, {
       method: http.RequestMethod.GET,
@@ -125,6 +126,7 @@ struct Detail {
         Flex({ justifyContent: FlexAlign.Start, alignItems: ItemAlign.Center }) {
           Text(this.info.title).fontSize(30)
         }.height(60)
+
         Divider().margin(10).color(Color.Gray)
         Flex({ justifyContent: FlexAlign.Start, alignItems: ItemAlign.Start }) {
           Text(this.info.content).fontSize(20)
