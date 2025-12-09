@@ -3,6 +3,7 @@ import Home from '../views/Home';
 import Mine from '../views/Mine';
 import { SearchView } from '../views/Searchs';
 import { router } from '@kit.ArkUI';
+import { MyInfo } from '../views/MyInfo';
 
 
 // 使用 AppStorage.setOrCreate('token', response.data); 存储的值如果需要持久存储,则我们需要使用另外的一个
@@ -55,7 +56,7 @@ struct Index {
         .tabBar(this.tabBuilder('购物车', 2, $r('app.media.icon_tab_cart_active'), $r('app.media.icon_tab_cart') ))
 
         TabContent() {
-          Mine()
+          MyInfo()
         }
         .tabBar(this.tabBuilder('我的', 3, $r('app.media.icon_tab_mine_active'), $r('app.media.icon_tab_mine') ))
       }
