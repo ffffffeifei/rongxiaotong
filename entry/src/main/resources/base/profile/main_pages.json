@@ -5,17 +5,15 @@
     "pages/NetPage",
     "pages/Login",
     "pages/Register",
-    "pages/CartPage",
     "pages/ExpertPage",
     "pages/ExpertQuestionPage",
     "pages/ExpertReservePage",
     "pages/KnowledgeList",
     "pages/KnowledgeDetail",
-    "pages/GoodsPage",
     "pages/BuyResultPage",
     "pages/UserInfoPage",
     "pages/EditPage",
-    "pages/UpdatePwPage"
+    "pages/UpdatePwPage",
     "pages/GoodsPage",
     "pages/expert/ExpertKnowledgePage",
     "pages/expert/ExpertKnowledgeInfoPage"
