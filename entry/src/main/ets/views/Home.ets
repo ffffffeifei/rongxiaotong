@@ -109,7 +109,9 @@ export default struct Home {
           Image($r('app.media.image1')).width(70).aspectRatio(1).margin({ bottom: 10 })
             .fillColor(Color.White)
           Text('商品货源').fontSize(14)
-        }
+        }.onClick(() => { //添加到GoodsPage的跳转
+          router.pushUrl({ url: "pages/GoodsPage" })
+        })
 
         Column() {
           Image($r('app.media.icon2')).width(70).aspectRatio(1).margin({ bottom: 10 })

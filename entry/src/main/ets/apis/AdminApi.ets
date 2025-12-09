@@ -3,7 +3,8 @@ import { HttpManager } from '../util/HttpManager'
 import { baseUrl } from './BaseData'
 import { http } from '@kit.NetworkKit'
 import { RequestMethod } from '../util/RequestOption'
-import { PersonInfo } from '../viewmodels/Person'
+import { IUserInfo } from '../viewmodels/UserInfo'
+
 
 export function findAllUser() {
   let url = `${baseUrl}/user/search/1`
@@ -18,7 +19,7 @@ export function findAllUser() {
 }
 
 //修改用户信息信息
-export function updateUserInfo(user: PersonInfo) {
+export function updateUserInfo(user: IUserInfo) {
   let url = `${baseUrl}/user/${user.userName}`
   let option: http.HttpRequestOptions = {
     method: RequestMethod.PUT,

@@ -1,3 +1,4 @@
+
 export  interface IDetailResponse {
   flag: boolean;
   code: number;
