@@ -1,4 +1,3 @@
-import { it } from '@ohos/hypium';
 import { getGoodsListByAxios } from '../apis/netcs';
 import { IGoodsItem } from '../models/Home';
 import { get } from '../utils/request';

@@ -1,19 +1,6 @@
-
-// 开发: 一般都是分文件进行管理,这种一般也叫做模块化开发
-// 1. 每个模块都是独立(彼此之间没有联系)
-// 2. 模块里面的成员默认都是私有,只能在当前的模块使用,如果要给其他的模块使用,则线暴露处理  export default
-// 3. 其他的模块可以通过 import 进行导入使用
-
-
 import { ICartItem, ICartListResponse, IDelResponse, IUpdateCartResponse } from "../viewmodels/Cart";
 import { delCart, getCartList, updateCart } from "../apis/cart";
 import { router } from "@kit.ArkUI";
-
-
-// @单词 这个专业的术语叫做 装饰器, 来修饰下面的代码
-// export default  代表是把当前的这个组件导出
-
-// struct 类似 以前面向对象里面的 Class 关键字
 
 @Component
 export default struct Cart {
@@ -23,10 +10,71 @@ export default struct Cart {
 
   @State
   isLogin: boolean = false;
-  //获取购物车列表信息
+
+  //新增
+  // 是否全选
+  @State
+  isAllSelected: boolean = false;
+
+  // 商品列表长度
+  @State
+  ItemLength: number = 0;
+
+  // 默认收货地址
+  @State
+  defaultAddress: Address = {
+    id: 0,
+    ownName: '',
+    consignee: 'admin',
+    phone: '',
+    addressDetail: '地址不详',
+    isDefault: true
+  }
+
+  // 收货地址列表
+  @State
+  addresses: Address[] = [];
+
+  // 选中的商品
+  @State
+  chs: IGoods[] = [];
+
+  // 是否显示地址栏
+  @State
+  show: boolean = false;
+
+  // 总价格
+  @State
+  totalPrice: number = 0;
+
+  @State
+  checkBoxNames: Array<string> = []
+
+  //控制显示完成和编辑
+  @State
+  isFlag: boolean = true;
+
+  // 选中的总数
+  @State
+  selectedCount: number = 0;
+
+  //用户id
+  @State
+  userId: string = '';
+  @State
+  selectAddressIndex: number = 0;
+  @StorageProp('token') token: string = ''
+  //使用@Watch进行监听
+  @Link @Watch('onPageVisibilityChange') pageVisible: boolean;
+
+  onPageVisibilityChange() {
+    this.getCarInfo()
+    this.getAddress()
+  }
+
+  //获取购物车列表信息（页面初始化时触发）
   async aboutToAppear() {
     this.checkLoginStatus();
-
   }
 
   checkLoginStatus(){
@@ -43,18 +91,100 @@ export default struct Cart {
   async getUserCartList(){
     const response = await getCartList<ICartListResponse>();
     if(response.flag){
-      this.cartList = response.data;
+
 
     }else{
       AlertDialog.show({message: response.message + ':' + response.data});
     }
   }
+
+  // 商品详情页
+  @Builder
+  GoodsItem() {
+    // 是否选中，当点击时选中或者取消选中
+    Row() {
+      Row() {
+        Image( 1 > 2 ? $r('app.media.selected_on') : $r('app.media.selected_off'))
+          .width(20).height(20)
+      }.width(45).height('100%').justifyContent(FlexAlign.Center)
+      .onClick(() => {
+      })
+
+      Image('http://106.52.75.114/file/order/0cb58391ab754653abe7958c6b4febc4.jpg').width(90)
+        .border({ width: 0.5, color: '#CFCFCF', radius: 5 })
+        .margin({ top: 8, bottom: 8, right: 8 })
+      Column() {
+        Text(item.title).fontSize(15).fontColor('#ff323232')
+        Text(item.contnet)
+          .fontSize(13)
+          .fontColor('#ff6a6a6a')
+          .borderRadius(5)
+          .padding({
+            left: 5,
+            right: 5,
+            top: 2,
+            bottom: 2
+          })
+          .margin({ top: 5 })
+        Blank()
+        Row() {
+          Text('￥' + item.price).fontSize(15).fontColor('#dc1c22')
+          Blank()
+          Row() {
+            Text('－')
+              .fontColor('#484848')
+              .fontSize(10)
+              .width(18)
+              .height(18)
+              .textAlign(TextAlign.Center)
+              .onClick(() => {
+                this.addOrSubtractOperation(item, index, -1)
+              })
+            Divider().strokeWidth(1).color('#a1a1a1').vertical(true).height(18)
+            Text('' + item.count)
+              .width(30)
+              .height(18)
+              .fontSize(13)
+              .fontColor('#484848')
+              .textAlign(TextAlign.Center)
+            Divider().strokeWidth(1).color('#a1a1a1').vertical(true).height(18)
+            Text('＋')
+              .fontColor('#484848')
+              .fontSize(14)
+              .width(18)
+              .height(18)
+              .textAlign(TextAlign.Center)
+              .onClick(() => {
+                this.addOrSubtractOperation(item, index, 1)
+              })
+          }.border({ width: 1, color: '#a1a1a1', radius: 3 })
+        }.width('100%').margin({ top: 5 }).alignItems(VerticalAlign.Bottom)
+      }
+      .layoutWeight(1)
+      .height('100%')
+      .padding({ top: 15, bottom: 15, right: 10 })
+      .justifyContent(FlexAlign.Start)
+      .alignItems(HorizontalAlign.Start)
+    }.width('100%').height(120).backgroundColor(Color.White).margin({ bottom: 5 })
+  }
+
+
   build() {
     Scroll() {
       if(this.isLogin){
         if(this.cartList.length > 0){
           Column() {
-            Text("购物车基本信息展示");
+            Text("购物车")
+              .width('100%')
+              .height('40%')
+              .fontSize(20)
+              .width('100%')
+              .textAlign(TextAlign.Center)
+            Row() {
+              Row() {
+
+              }
+            }
             ForEach(this.cartList, (item: ICartItem, index: number) => {
               Column() {
                 Text('商品名称：' + item.title);
@@ -111,20 +241,87 @@ export default struct Cart {
           }
           .width('100%')
         } else {
-          Button('购物车空空如也，赶快加入吧~')
-            .onClick(()=>{
+          //已登录 购物车为空
+          Column(){
+            //图片
+            Image($r('app.media.illustration_3x'))
+              .width(200)
+              .height(200)
+
+            Text('购物车是空的！')
+              .fontSize(24)
+              .fontWeight(400)
+              .fontColor('#000000')
+              .height(50)
+              .lineHeight(50)
+
+            Text('快去看看吧！')
+              .fontSize(16)
+              .fontColor('#666666')
+              .height(30)
+              .lineHeight(30)
+
+            Button('去购物')
+              .width(260)
+              .height(60)
+              .backgroundColor('#059669')
+              .fontColor(Color.White)
+              .fontSize(16)
+              .borderRadius(12)
+              .margin({ top: 30 })
+              .fontWeight(400)
+              .onClick(() => {
+                router.pushUrl({
+                  url: 'pages/Index',
+                })
+              })
+          }
+          .width('100%')
+          .height('100%')
+          .justifyContent(FlexAlign.Center)
+          .alignItems(HorizontalAlign.Center)
+        }
+      }
+      else {
+        //未登录
+        Column(){
+          Image($r('app.media.illustration_3x'))
+            .width(200)
+            .height(200)
+
+          Text('未登录')
+            .fontSize(24)
+            .height(50)
+            .lineHeight(50)
+            .fontWeight(400)
+            .fontColor('#000000')
+
+          Text('请先登录')
+            .fontSize(16)
+            .fontColor('#FFFFFF')
+            .height(30)
+            .lineHeight(30)
+
+          Button('去登录')
+            .fontSize(16)
+            .fontColor('#FFFFFF')
+            .backgroundColor('#059669')
+            .height(60)
+            .width(260)
+            .borderRadius(12)
+            .margin({ top: 30 })
+            .fontWeight(400)
+            .onClick(() => {
+              router.pushUrl({
+                url: 'pages/Login'
+              })
             })
         }
-
-      }else {
-        Button('前往登录')
-          .onClick(()=>{
-            router.pushUrl({
-              url: 'pages/Login'
-            })
-          })
+        .width('100%')
+        .height('100%')
+        .justifyContent(FlexAlign.Center)
+        .alignItems(HorizontalAlign.Center)
       }
-
     }
     .width('100%')
     .height('100%')

@@ -45,6 +45,7 @@ export default struct Home {
   async aboutToAppear() {
     this.initializeImageData()
     this.getGoodsListApi()
+
   }
 
 
