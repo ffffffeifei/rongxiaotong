@@ -12,6 +12,11 @@
     "pages/KnowledgeList",
     "pages/KnowledgeDetail",
     "pages/GoodsPage",
+    "pages/BuyResultPage",
+    "pages/UserInfoPage",
+    "pages/EditPage",
+    "pages/UpdatePwPage"
+    "pages/GoodsPage",
     "pages/expert/ExpertKnowledgePage",
     "pages/expert/ExpertKnowledgeInfoPage"
   ]
