@@ -1,8 +1,6 @@
 import Cart from '../views/Cart';
 import Home from '../views/Home';
-import Mine from '../views/Mine';
 import { SearchView } from '../views/Searchs';
-import { router } from '@kit.ArkUI';
 import { MyInfo } from '../views/MyInfo';
 
 
