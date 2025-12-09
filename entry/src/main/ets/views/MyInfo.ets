@@ -47,6 +47,7 @@ export struct MyInfo {
       const response = await getUserInfo<IUserInfoResponse>();
       console.log('api-user', response);
       this.userInfo = new IUserInfoModel(response.data);
+      this.role = this.userInfo.role;
 
     } else {
       this.isLogin = false;
