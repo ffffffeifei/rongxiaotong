@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>路径规划</title>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    #map { height: 100%; width: 100%; }
+  </style>
+  <script src="https://mapapi.cloud.huawei.com/maps/v1/api/js?callback=initMap&key=DgEDAJy/xzMDXXymiKTGguAAfM/42LYCtiRaC8vRwKbKBFCgAEPeJti8IJ2O8kuR696cBBUUsBTURgpxJOMeNfgg1aWHQzrfMkM+6Q=="></script>
+</head>
+<body>
+  <div id="map"></div>
+  <script>
+    var directionsService;
+    var directionsRenderer;
+    var markerOrigin, markerDestination;
+
+    function toNumber(v) { return Number(v || 0); }
+
+    function getParams() {
+      var qs = window.location.search || '';
+      var obj = {};
+      if (qs.indexOf('?') >= 0) {
+        qs.substring(1).split('&').forEach(function (kv) {
+          var arr = kv.split('=');
+          obj[arr[0]] = decodeURI(arr[1] || '');
+        });
+      }
+      return obj;
+    }
+
+    function calculateZoomLevel(lat1, lng1, lat2, lng2) {
+      var lat = 180, lng = 360;
+      var zoomLat = Math.log2(lat / Math.abs(lat2 - lat1));
+      var zoomLng = Math.log2(lng / Math.abs(lng2 - lng1));
+      var zoom = Math.min(zoomLat, zoomLng);
+      return Math.ceil(zoom);
+    }
+
+    function initMap() {
+      directionsService = new HWMapJsSDK.HWDirectionsService();
+      directionsRenderer = new HWMapJsSDK.HWDirectionsRenderer();
+      var p = getParams();
+      var origin = { lat: toNumber(p.olat), lng: toNumber(p.olng) };
+      var destination = { lat: toNumber(p.dlat), lng: toNumber(p.dlng) };
+
+      var zoomLevel = calculateZoomLevel(origin.lat, origin.lng, destination.lat, destination.lng);
+      var mapOptions = {
+        position: {
+          target: {
+            latitude: (origin.lat + destination.lat) / 2,
+            longitude: (origin.lng + destination.lng) / 2
+          },
+          zoom: isFinite(zoomLevel) ? Math.max(10, Math.min(17, zoomLevel)) : 12
+        },
+        language: 'CHT',
+        sourceType: 'raster',
+        zoomControl: true,
+        locationControl: true
+      };
+
+      var map = new HWMapJsSDK.HWMap(document.getElementById('map'), mapOptions);
+      directionsRenderer.setMap(map);
+
+      markerOrigin = new HWMapJsSDK.HWMarker({ position: origin, label: '我' });
+      markerDestination = new HWMapJsSDK.HWMarker({ position: destination, label: '商家' });
+      markerOrigin.setMap(map);
+      markerDestination.setMap(map);
+
+      var req = { origin: origin, destination: destination };
+      directionsService.routeDriving(req, function (result, status) {
+        if (status === '0') {
+          directionsRenderer.setDirections(result);
+        }
+      });
+    }
+  </script>
+</body>
+</html>

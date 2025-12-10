@@ -8,6 +8,21 @@ import { baseUrl } from '../apis/BaseData';
 import { addToCar } from '../apis/CartApi';
 import { Datas, Goods } from '../viewmodels/Goods';
 import { promptAction } from '@kit.ArkUI';
+import { geoLocationManager } from '@kit.LocationKit';
+import { getlatlng } from '../apis/CityApi';
+
+interface HmsLocation {
+  lng: number;
+  lat: number;
+}
+
+interface HmsSite {
+  location: HmsLocation;
+}
+
+interface HmsGeocodeResponse {
+  sites?: HmsSite[];
+}
 
 interface IParams {
   id: number
@@ -38,6 +53,12 @@ struct Detail {
     address: '',
   });
 
+  @State distance: string = '0';
+  @State lat: number = 0; // Seller's lat
+  @State lon: number = 0; // Seller's lon
+  @State myLat: number = 0;
+  @State myLon: number = 0;
+
   //该代码通过回调函数的方式获取服务器接口响应的内容
   //这样容易造成回调地狱（callback hell）
   //两种编程范式：
@@ -61,7 +82,92 @@ struct Detail {
         const response = data.result as string;
         const goodsResponse = JSON.parse(response) as IDetailResponse;
         this.info = goodsResponse.data; // 商品的详情
+        this.calculateDistance();
+      }
+    })
+  }
 
+  toRadians(degrees: number) {
+    return degrees * (Math.PI / 180);
+  }
+
+  getDistance(lat1: number, lng1: number, lat2: number, lng2: number): string {
+    const R = 6371; // km
+    const dLat = this.toRadians(lat2 - lat1);
+    const dLon = this.toRadians(lng2 - lng1);
+    const phi1 = this.toRadians(lat1);
+    const phi2 = this.toRadians(lat2);
+    const a = Math.pow(Math.sin(dLat / 2), 2) + Math.pow(Math.sin(dLon / 2), 2) * Math.cos(phi1) * Math.cos(phi2);
+    const c = 2 * Math.asin(Math.sqrt(a));
+    const distance = R * c;
+    return distance.toFixed(1);
+  }
+
+  async calculateDistance() {
+    try {
+      // 1. Get My Location
+      try {
+        let location = await geoLocationManager.getCurrentLocation();
+        this.myLat = location.latitude;
+        this.myLon = location.longitude;
+        AppStorage.setOrCreate('lat', this.myLat);
+        AppStorage.setOrCreate('lon', this.myLon);
+      } catch (e) {
+        const stLat = AppStorage.get('lat') as number;
+        const stLon = AppStorage.get('lon') as number;
+        if (stLat && stLon) {
+          this.myLat = stLat;
+          this.myLon = stLon;
+        } else {
+          this.myLat = 23.125178; // 广州演示坐标
+          this.myLon = 113.280637;
+        }
+      }
+
+      // 2. Get Seller Location from Address
+      if (this.info.address) {
+        let res = await getlatlng(this.info.address);
+        let data = JSON.parse(res.result.toString()) as HmsGeocodeResponse;
+        // Assuming structure of getlatlng response (Site Kit Geocoding)
+        if (data.sites && data.sites.length > 0) {
+          this.lat = data.sites[0].location.lat;
+          this.lon = data.sites[0].location.lng;
+
+          // 3. Calculate Distance
+          this.distance = this.getDistance(this.myLat, this.myLon, this.lat, this.lon);
+        }
+      }
+    } catch (err) {
+      console.error("Distance error: " + JSON.stringify(err));
+    }
+  }
+
+  async openMap() {
+    if (!this.lat || !this.lon) {
+      if (this.info.address) {
+        let res = await getlatlng(this.info.address);
+        let data = JSON.parse(res.result.toString()) as HmsGeocodeResponse;
+        if (data.sites && data.sites.length > 0) {
+          this.lat = data.sites[0].location.lat;
+          this.lon = data.sites[0].location.lng;
+        }
+      }
+    }
+    if (!this.myLat || !this.myLon) {
+      const stLat = AppStorage.get('lat') as number;
+      const stLon = AppStorage.get('lon') as number;
+      if (stLat && stLon) {
+        this.myLat = stLat;
+        this.myLon = stLon;
+      }
+    }
+    router.pushUrl({
+      url: "pages/MapPage",
+      params: {
+        fromLat: this.myLat,
+        fromLon: this.myLon,
+        toLat: this.lat,
+        toLon: this.lon
       }
     })
   }
@@ -148,28 +254,13 @@ struct Detail {
           Row() {
             Image($r('app.media.map')).width(20).height(20).margin({ bottom: 5 })
             Column() {
-              // Text(this.info.address)
-              // Text(`${this.info.type=="needs"?"买家":"卖家"}距您${this.distance}公里`)
+              Text(this.info.address)
+              Text(`${this.info.type=="needs"?"买家":"卖家"}距您${this.distance}公里`)
             }
-            .onClick(() => {
-              // let fromLat = AppStorage.get("lat") as number
-              // let fromLon = AppStorage.get("lon") as number
-              // let toLat = this.lat
-              // let toLon = this.lon
-              // if(fromLat&&fromLon&&toLat&&toLon){
-              //   router.pushUrl({
-              //     url:"pages/MapPage",
-              //     params: {
-              //       fromLat,
-              //       fromLon,
-              //       toLat,
-              //       toLon
-              //     }
-              //   })
-              // }
-
-            })
           }
+          .onClick(() => {
+            this.openMap();
+          })
 
           Column() {
             Button('加入购物车')

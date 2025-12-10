@@ -38,6 +38,7 @@
     "pages/common/MyReservePage",
     "pages/admin/ShowUsersPage",
     "pages/admin/UserDetailPage",
-    "pages/QuestionInfoPage"
+    "pages/QuestionInfoPage",
+    "pages/MapPage"
   ]
 }

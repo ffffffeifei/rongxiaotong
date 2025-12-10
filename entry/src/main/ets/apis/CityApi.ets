@@ -68,3 +68,25 @@ export function getCity(lat:number, lng:number) {
   let url = `https://siteapi.cloud.huawei.com/mapApi/v1/siteService/reverseGeocode`
   return HttpManager.getInstance().request(url, options)
 }
+
+// 路径规划
+export function getDrivingRoute(fromLat: number, fromLng: number, toLat: number, toLng: number) {
+  let url = `https://mapapi.cloud.huawei.com/mapApi/v1/routeService/driving?key=${encodeURIComponent(apiKey)}`;
+  let options: http.HttpRequestOptions = {
+    method: RequestMethod.POST,
+    header: {
+      "Content-Type": "application/json"
+    },
+    extraData: {
+      "origin": {
+        "lat": fromLat,
+        "lng": fromLng
+      },
+      "destination": {
+        "lat": toLat,
+        "lng": toLng
+      }
+    }
+  }
+  return HttpManager.getInstance().request(url, options);
+}

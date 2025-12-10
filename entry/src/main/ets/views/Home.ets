@@ -82,6 +82,8 @@ export default struct Home {
       };
       
       let location = await geoLocationManager.getCurrentLocation(requestInfo);
+      AppStorage.setOrCreate('lat', location.latitude);
+      AppStorage.setOrCreate('lon', location.longitude);
       
       // 3. 调用HMS逆地理编码接口
       let result = await getCity(location.latitude, location.longitude);
@@ -111,6 +113,8 @@ export default struct Home {
              // 使用用户截图中的坐标
              let lat = 23.125178;
              let lng = 113.280637;
+             AppStorage.setOrCreate('lat', lat);
+             AppStorage.setOrCreate('lon', lng);
              let result = await getCity(lat, lng);
              let data = JSON.parse(result.result.toString()) as HmsResponse;
              if (data.sites && data.sites.length > 0) {
