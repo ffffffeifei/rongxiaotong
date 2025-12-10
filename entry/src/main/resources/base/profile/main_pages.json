@@ -24,10 +24,11 @@
     "pages/MySellsPage",
     "pages/MyGoodsPage",
     "pages/ReleaseGoodsPage",
-    "pages/finance/RecommendPage"
-    "pages/expert/ExpertKnowledgeEditPage",
+    "pages/finance/RecommendPage",
     "pages/expert/ExpertQustionAllPage",
     "pages/expert/ExpertReserveAllPage",
     "pages/expert/SearchExpertInfoPage",
+    "pages/common/MyQuestionPage",
+    "pages/common/MyReservePage"
   ]
 }
