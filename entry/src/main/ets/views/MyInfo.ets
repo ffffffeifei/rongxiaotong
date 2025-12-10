@@ -376,7 +376,7 @@ export struct MyInfo {
           }.backgroundColor('#ffffff')
           .divider({ strokeWidth: 1, color: '#f1f1f1', startMargin: 0, endMargin: 0 }) // 每行之间的分界线
 
-        }
+      }
 
         //管理员
         if (this.role == "admin") {
@@ -465,26 +465,26 @@ export struct MyInfo {
               })
             }
 
-            ListItem() {
-              //2
-              Row() {
-                Image($r('app.media.notes')).width(20).height(20).margin({ right: 10 })
-                Text('融资申请')
-                  .height(20)
-                  .fontSize(16)
-                  .fontColor('#0F172A')
-                  .flexGrow(1)
-                  .fontWeight(400)
-                Image($r('app.media.chevron_right')).width(16).width(16)
-              }.width('100%').height(55).padding({ left: 20, right: 20 })
-              .onClick(() => {
-                if (!this.token) {
-                  promptAction.showToast({ message: "请先登录！", duration: 2000 })
-                } else {
-                  router.pushUrl({ url: 'pages/finance/ShowBankPage' })
-                }
-              })
-            }
+          ListItem() {
+            //2
+            Row() {
+              Image($r('app.media.notes')).width(20).height(20).margin({ right: 10 })
+              Text('融资申请')
+                .height(20)
+                .fontSize(16)
+                .fontColor('#0F172A')
+                .flexGrow(1)
+                .fontWeight(400)
+              Image($r('app.media.chevron_right')).width(16).width(16)
+            }.width('100%').height(55).padding({ left: 20, right: 20 })
+            .onClick(() => {
+              if (!this.token) {
+                promptAction.showToast({ message: "请先登录！", duration: 2000 })
+              } else {
+                router.pushUrl({ url: 'pages/finance/Apply' })
+              }
+            })
+          }
 
             ListItem() {
               //2

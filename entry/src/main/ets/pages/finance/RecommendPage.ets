@@ -1,11 +1,9 @@
 import router from '@ohos.router'
 import promptAction from '@ohos.promptAction';
-
+import { baseUrl } from '../../apis/BaseData';
 import { Finances } from '../../viewmodels/Finances';
 import { Datas } from '../../viewmodels/Person';
-import { addIntention,
-  deleteIntention,
-  getAllRecommendUsers, getIntentions, updateIntention } from '../../apis/FinancesApi';
+import { addIntention, deleteIntention, getAllRecommendUsers, getIntentions, updateIntention } from '../../apis/FinancesApi';
 
 
 @Entry
@@ -140,7 +138,7 @@ struct RecommendRzrPage {
         ForEach(this.recommendusers, (item: Finances, index) => {
           ListItem() {
             Row() {
-              Image('http://106.52.75.114/file/finance/' + item.avatar)
+              Image(baseUrl + "/file/" + item.avatar)
                 .width(120).height(120).borderRadius(10)
                 .margin(10)
               Column() {

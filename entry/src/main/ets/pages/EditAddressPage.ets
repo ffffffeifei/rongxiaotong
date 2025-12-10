@@ -6,6 +6,7 @@ import { Address } from '../viewmodels/Address';
 import { Datas } from '../viewmodels/Cart';
 import { BusinessError } from '@ohos.base';
 import { TypeItem } from '../viewmodels/Goods';
+import { baseUrl } from '../apis/BaseData';
 
 @Entry
 @Component
@@ -50,7 +51,7 @@ struct EditAddressPage {
                   secondaryButton: {
                     value: '删除',
                     action: () => {
-                      let url = 'http://106.52.75.114/file/address/delete/' + this.item.id;
+                      let url = baseUrl + '/address/delete/' + this.item.id;
                       let httpRequest = http.createHttp();
                       httpRequest.request(url, {
                         method: http.RequestMethod.DELETE,

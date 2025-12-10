@@ -165,17 +165,6 @@ struct UserInfoPage {
             })
           }.padding({ left: 20, right: 20 }).height(80)
 
-          ListItem() {
-            Row() {
-              Text('用户管理:').width(100)
-              Blank()
-              Image($r('app.media.chevron_right')).width(16).height(16)
-            }.width('100%')
-            .onClick(() => {
-              router.pushUrl({ url: 'pages/admin/ShowUsersPage' })
-            })
-          }.padding({ left: 20, right: 20 }).height(80)
-
         }.divider({ strokeWidth: 1, color: '#f1f1f1', startMargin: 20, endMargin: 20 }) // 每行之间的分界线
         .borderRadius(10)
         .margin(5)
