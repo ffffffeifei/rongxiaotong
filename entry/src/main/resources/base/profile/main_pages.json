@@ -25,5 +25,9 @@
     "pages/MyGoodsPage",
     "pages/ReleaseGoodsPage",
     "pages/finance/RecommendPage"
+    "pages/expert/ExpertKnowledgeEditPage",
+    "pages/expert/ExpertQustionAllPage",
+    "pages/expert/ExpertReserveAllPage",
+    "pages/expert/SearchExpertInfoPage",
   ]
 }

@@ -137,7 +137,7 @@ export struct MyInfo {
             if (!this.token) {
               promptAction.showToast({ message: "请先登录！", duration: 2000 })
             } else {
-              router.pushUrl({ url: 'pages/info/MyQuestionPage' })
+              router.pushUrl({ url: 'pages/common/MyQuestionPage' })
             }
           })
           .justifyContent(FlexAlign.Center)
@@ -152,7 +152,7 @@ export struct MyInfo {
             if (!this.token) {
               promptAction.showToast({ message: "请先登录！", duration: 2000 })
             } else {
-              router.pushUrl({ url: 'pages/info/MyReservePage' })
+              router.pushUrl({ url: 'pages/common/MyReservePage' })
             }
           })
           .justifyContent(FlexAlign.Center)
@@ -220,7 +220,7 @@ export struct MyInfo {
             Text('我的预约').fontColor('#666666').fontSize(14).height(25)
           }
           .onClick(() => {
-            router.pushUrl({ url: "pages/info/expert/ExpertReserveAllPage" })
+            router.pushUrl({ url: "pages/expert/ExpertReserveAllPage" })
           })
           .justifyContent(FlexAlign.Center)
 
@@ -249,7 +249,7 @@ export struct MyInfo {
             if (!this.token) {
               promptAction.showToast({ message: "请先登录！", duration: 2000 })
             } else {
-              router.pushUrl({ url: 'pages/info/expert/SearchExpertInfoPage' })
+              router.pushUrl({ url: 'pages/expert/SearchExpertInfoPage' })
             }
           })
           .justifyContent(FlexAlign.Center)
@@ -369,7 +369,7 @@ export struct MyInfo {
               Image($r('app.media.chevron_right')).width(16).width(16)
             }.width('100%').height(55).padding({ left: 20, right: 20 })
             .onClick(()=>{
-              router.pushUrl({ url: 'pages/info/expert/ExpertKnowledgeEditPage', params: {type:"add"} })
+              router.pushUrl({ url: 'pages/expert/ExpertKnowledgeEditPage', params: {type:"add"} })
             })
           }
         }.backgroundColor('#ffffff')
