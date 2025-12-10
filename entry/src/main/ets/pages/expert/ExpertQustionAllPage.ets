@@ -67,7 +67,7 @@ struct ExpertQustionAllPage {
                   })
                   if (item.status == 0) {
                     Text("回答").margin({ right: 10 }).onClick(() => {
-                      router.replaceUrl({ url: 'pages/info/expert/AnswerQuestionaPage', params: item })
+                      router.replaceUrl({ url: 'pages/expert/AnswerQuestionaPage', params: item })
                     })
                   } else {
                     Text("    ").margin({ right: 10 })

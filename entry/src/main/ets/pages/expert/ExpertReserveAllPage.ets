@@ -83,7 +83,7 @@ struct ExpertReserveAllPage {
                               duration: 1000,
                             });
                             setTimeout(() => {
-                              router.replaceUrl({ url: 'pages/info/expert/ExpertReserveAllPage' })
+                              router.replaceUrl({ url: 'pages/expert/ExpertReserveAllPage' })
                             }, 2000)
                           } else {
                             promptAction.showToast({
@@ -115,7 +115,7 @@ struct ExpertReserveAllPage {
                                 duration: 1000,
                               });
                               setTimeout(() => {
-                                router.replaceUrl({ url: 'pages/info/expert/ExpertReserveAllPage' })
+                                router.replaceUrl({ url: 'pages/expert/ExpertReserveAllPage' })
                               }, 2000)
                             } else {
                               promptAction.showToast({

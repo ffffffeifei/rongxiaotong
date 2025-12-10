@@ -39,6 +39,7 @@
     "pages/admin/ShowUsersPage",
     "pages/admin/UserDetailPage",
     "pages/QuestionInfoPage",
-    "pages/MapPage"
+    "pages/MapPage",
+    "pages/expert/AnswerQuestionaPage"
   ]
 }
