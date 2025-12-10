@@ -1,6 +1,7 @@
 import {HttpManager} from '../util/HttpManager'
 import { RequestMethod } from '../util/RequestOption'
 import http from '@ohos.net.http';
+import { geoLocationManager } from '@kit.LocationKit';
 
 
 const  apiKey = 'DgEDAJy/xzMDXXymiKTGguAAfM/42LYCtiRaC8vRwKbKBFCgAEPeJti8IJ2O8kuR696cBBUUsBTURgpxJOMeNfgg1aWHQzrfMkM+6Q=='
@@ -28,7 +29,7 @@ export function getLocation(ip: string) {
       ip: ip
     }
   }
-  return httpRequest.request('https://siteapi.cloud.huawei.com/mapApi/v1/siteService/reverseGeocode', options)
+  return httpRequest.request('https://openlocation-drcn.platform.dbankcloud.com/networklocation/v1/ipLocation', options)
 }
 
 // 根据地点名获取经纬度

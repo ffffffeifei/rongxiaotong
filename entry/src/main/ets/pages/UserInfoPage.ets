@@ -105,11 +105,11 @@ struct UserInfoPage {
   }
 
   aboutToAppear() {
-    this.resultMsg = `http://106.52.75.114/file/${this.info.avatar}`
+    this.resultMsg = `http://106.52.75.114/file/user/${this.info.avatar}`
   }
 
   onPageShow() {
-    this.resultMsg = `http://106.52.75.114/file/${this.info.avatar}`
+    this.resultMsg = `http://106.52.75.114/file/user/${this.info.avatar}`
   }
 
   build() {
@@ -177,6 +177,16 @@ struct UserInfoPage {
                 router.pushUrl({ url: 'pages/admin/ShowUsersPage' })
               })
             }.padding({ left: 20, right: 20 }).height(80)
+          ListItem() {
+            Row() {
+              Text('修改密码:').width(100)
+              Blank()
+              Image($r('app.media.chevron_right')).width(16).height(16)
+            }.width('100%')
+            .onClick(() => {
+              router.pushUrl({ url: 'pages/UpdatePwPage', params: { info: JSON.stringify(this.info) } })
+            })
+          }.padding({ left: 20, right: 20 }).height(80)
 
           }.divider({ strokeWidth: 1, color: '#f1f1f1', startMargin: 20, endMargin: 20 }) // 每行之间的分界线
           .borderRadius(10)
@@ -186,7 +196,7 @@ struct UserInfoPage {
         .width('100%')
         .margin({ top: 70 })
         .layoutWeight(1)
-        
+
         Panel(this.isShow) {
           Column() {
             List() {
@@ -199,7 +209,7 @@ struct UserInfoPage {
                   this.isShow = false
                 })
               }
-  
+
               ListItem() {
                 Row() {
                   Text("取消")

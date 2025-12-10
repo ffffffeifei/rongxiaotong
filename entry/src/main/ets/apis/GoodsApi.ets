@@ -1,9 +1,8 @@
 import { HttpManager } from '../util/HttpManager'
 import { RequestMethod } from '../util/RequestOption'
-
-import http from '@ohos.net.http'
 import { baseUrl } from './BaseData'
-
+import http from '@ohos.net.http'
+import { Needs } from '../viewmodels/Needs'
 
 //获取商品货源/求购需求
 export function getGoods(type: string, pn: number) {
@@ -23,40 +22,64 @@ export function getGoodsByParam(keyword: string, pn: number) {
   return HttpManager.getInstance().request(url, options)
 }
 
-// 删除订单
-export function deleteOrder(orderId: string) {
-  let url = `${baseUrl}/order/delete/${orderId}`
-  let token = AppStorage.get<string>('token') || '';
+
+//查询我的求购/商品信息 type为needs则为求购信息，type为goods则为商品信息。
+export function getMyGoods(type: string, pn: number) {
+  let url = `${baseUrl}/order/search/${type}/${pn}`
+  let options: http.HttpRequestOptions = {
+    method: RequestMethod.GET,
+    header: {
+      Authorization: AppStorage.get<string>('token')
+    }
+  }
+  return HttpManager.getInstance().request(url, options)
+}
+
+//发布求购需求
+export function addNeeds(item: Needs) {
+  let url = `${baseUrl}/order`
+  let options: http.HttpRequestOptions = {
+    method: RequestMethod.POST,
+    header: {
+      Authorization: AppStorage.get<string>('token')
+    },
+    extraData: {
+      content: item.content,
+      picture: item.picture,
+      price: item.price,
+      title: item.title,
+      type: item.type
+    }
+  }
+  return HttpManager.getInstance().request(url, options)
+}
+
+//修改求购需求
+export function editNeeds(info: Needs) {
+  let url = `${baseUrl}/order/${info.orderId}`
+  let options: http.HttpRequestOptions = {
+    method: RequestMethod.PUT,
+    header: {
+      Authorization: AppStorage.get<string>('token')
+    },
+    extraData: {
+      content: info.content,
+      order_id: info.orderId,
+      picture: info.picture,
+      price: info.price,
+      title: info.title
+    }
+  }
+  return HttpManager.getInstance().request(url, options)
+}
+
+//删除求购需求
+export function deleteNeeds(orderId: number) {
+  let url = `${baseUrl}/order/${orderId}`
   let options: http.HttpRequestOptions = {
     method: RequestMethod.DELETE,
     header: {
-      'Authorization': token
-    }
-  }
-  return HttpManager.getInstance().request(url, options)
-}
-
-// 获取我卖的（商品货源）
-export function getMySells(pn: number) {
-  let url = `${baseUrl}/order/getMySells/${pn}`
-  let token = AppStorage.get<string>('token') || '';
-  let options: http.HttpRequestOptions = {
-    method: RequestMethod.GET,
-    header: {
-      'Authorization': token
-    }
-  }
-  return HttpManager.getInstance().request(url, options)
-}
-
-// 获取我买的（求购需求）
-export function getMyBuys(pn: number) {
-  let url = `${baseUrl}/order/getMyBuys/${pn}`
-  let token = AppStorage.get<string>('token') || '';
-  let options: http.HttpRequestOptions = {
-    method: RequestMethod.GET,
-    header: {
-      'Authorization': token
+      Authorization: AppStorage.get<string>('token')
     }
   }
   return HttpManager.getInstance().request(url, options)

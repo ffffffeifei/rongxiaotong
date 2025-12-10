@@ -10,6 +10,9 @@ import { buyGoods, deleteCarGoods, getAllAddress, getCarInfoList, getDefaultAddr
 export default struct Cart {
 
   @State
+  isPageVisible: boolean = false;
+
+  @State
   cartList: ICartItem[] = [];
 
   @State
@@ -70,22 +73,11 @@ export default struct Cart {
 
   @StorageProp('token') token: string = ''
   //使用@Watch进行监听
-  @Prop @Watch('onPageVisibilityChange') pageVisible: boolean=false;
+  @Prop @Watch('onPageVisibilityChange') pageVisible: boolean;
 
-  //页面可见性变化时重新加载数据
-  onPageVisibilityChange() {
-    if(this.isLogin) {
-      this.getUserCartList();
-      this.getAddress();
-    }
-  }
 
   //获取购物车列表信息（页面初始化时触发）
   async aboutToAppear() {
-    this.checkLoginStatus();
-  }
-
-  checkLoginStatus(){
     const token = AppStorage.get<string>('token');
     if(token) {
       this.isLogin = true;
@@ -96,23 +88,26 @@ export default struct Cart {
     }
   }
 
+
   async getUserCartList(){
     getCarInfoList().then((res) => {
       let datas = JSON.parse(res.result.toString()) as Datas<ICartItem[]>
       if (datas.data !== null && datas.data !== undefined) {
-        let carData = datas!.data
-        if (carData !== undefined) {
-          carData.forEach((item) => {
-            this.cartList.push(item)
-          })
-        }
+        this.cartList = datas.data;
+      }
+      else{
+        this.cartList = [];
       }
       this.itemLength = this.cartList.length
-      this.cartList.forEach(item => {
-        let a = item
-      })
-      let data = this.cartList
+      this.calculateTotalPrice()
     })
+  }
+
+  onPageVisibilityChange() {
+    if(this.isLogin) {
+      this.getUserCartList();
+      this.getAddress();
+    }
   }
 
   // 获取默认地址和所有地址

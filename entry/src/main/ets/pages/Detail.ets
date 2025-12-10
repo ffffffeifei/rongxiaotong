@@ -5,6 +5,9 @@ import App from '@system.app';
 import { addCart } from '../apis/cart';
 import { IAddCartResponse } from '../viewmodels/Cart';
 import { baseUrl } from '../apis/BaseData';
+import { addToCar } from '../apis/CartApi';
+import { Datas, Goods } from '../viewmodels/Goods';
+import { promptAction } from '@kit.ArkUI';
 
 interface IParams {
   id: number
@@ -180,15 +183,24 @@ struct Detail {
                * */
                 const token = AppStorage.get<string>('token');
                 if(token){
-                  AlertDialog.show({message: '加入购物车成功'})
-
-                  //调用购物车接口
-                  const response = await addCart<IAddCartResponse>(this.info.orderId);
-                  if(response.flag){
-                    AlertDialog.show({message: '添加成功'})
-                  }else {
-                    AlertDialog.show({message: response.message + ':' + response.data})
-                  }
+                  let id = this.info.orderId
+                  addToCar(this.info.orderId.toString()).then((res) => {
+                    let rst = JSON.parse(res.result.toString()) as Datas<Goods>;
+                    if (rst.code == 20000) {
+                      promptAction.showToast({ message: "加入购物车成功！", duration: 2000 })
+                    } else {
+                      promptAction.showToast({ message: "加入购物车失败！", duration: 2000 })
+                    }
+                  })
+                  // AlertDialog.show({message: '加入购物车成功'})
+                  //
+                  // //调用购物车接口
+                  // const response = await addCart<IAddCartResponse>(this.info.orderId);
+                  // if(response.flag){
+                  //   AlertDialog.show({message: '添加成功'})
+                  // }else {
+                  //   AlertDialog.show({message: response.message + ':' + response.data})
+                  // }
                 } else {
                   AlertDialog.show({
                     title: '提示',

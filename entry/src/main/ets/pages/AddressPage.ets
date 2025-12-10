@@ -5,7 +5,7 @@ import { Datas } from '../viewmodels/Cart';
 
 @Entry
 @Component
-struct ShowAddressPage {
+struct AddressPage {
   @State allAddresses: Array<Address> = []
 
   getAllAddresses() {

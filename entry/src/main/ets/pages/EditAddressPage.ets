@@ -2,9 +2,11 @@ import router from '@ohos.router'
 import http from '@ohos.net.http';
 import promptAction from '@ohos.promptAction';
 import { addAddress, editAddress } from '../apis/AddressApi';
-import { Address, TypeItem } from '../viewmodels/Address';
+import { Address } from '../viewmodels/Address';
 import { Datas } from '../viewmodels/Cart';
 import { BusinessError } from '@ohos.base';
+import { TypeItem } from '../viewmodels/Goods';
+import { baseUrl } from '../apis/BaseData';
 
 @Entry
 @Component
@@ -44,13 +46,12 @@ struct EditAddressPage {
                   primaryButton: {
                     value: '取消',
                     action: () => {
-
                     }
                   },
                   secondaryButton: {
                     value: '删除',
                     action: () => {
-                      let url = 'http://106.52.75.114/file/address/delete/' + this.item.id;
+                      let url = baseUrl + '/address/delete/' + this.item.id;
                       let httpRequest = http.createHttp();
                       httpRequest.request(url, {
                         method: http.RequestMethod.DELETE,
@@ -186,7 +187,7 @@ struct EditAddressPage {
                       duration: 1000,
                     });
                     setTimeout(() => {
-                      router.replaceUrl({ url: 'pages/ShowAddressPage' })
+                      router.replaceUrl({ url: 'pages/AddressPage' })
                     }, 1000)
                   } else {
                     promptAction.showToast({
@@ -211,7 +212,7 @@ struct EditAddressPage {
                       duration: 1000,
                     });
                     setTimeout(() => {
-                      router.replaceUrl({ url: 'pages/ShowAddressPage' })
+                      router.replaceUrl({ url: 'pages/AddressPage' })
                     }, 1000)
                   } else {
                     promptAction.showToast({
