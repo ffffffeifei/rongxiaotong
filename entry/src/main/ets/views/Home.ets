@@ -3,9 +3,24 @@ import { IGoodsItem } from '../models/Home';
 import { IGoodsResponse } from '../viewmodels/Home';
 import { promptAction, router } from '@kit.ArkUI';
 import { baseUrl } from '../apis/BaseData';
-import { getLocation, getMyIP } from '../apis/CityApi';
+import { getCity, getLocation, getMyIP } from '../apis/CityApi';
 import { Results } from '../viewmodels/Result';
 import { CityInfo } from '../viewmodels/CityInfo';
+import { geoLocationManager } from '@kit.LocationKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+interface HmsAddress {
+  locality?: string;
+  adminArea?: string;
+}
+
+interface HmsSite {
+  address: HmsAddress;
+}
+
+interface HmsResponse {
+  sites?: HmsSite[];
+}
 
 //目前做的这些页面，或者是qpp应用 都有路由的概念
 
@@ -48,12 +63,71 @@ export default struct Home {
   async aboutToAppear() {
     this.initializeImageData()
     this.getGoodsListApi()
-    let resultIP = await getMyIP()
-    let regex: RegExp = new RegExp('\n');
-    let ip = resultIP.result.toString().replace(regex, "");
-    let resultLatLng = await getLocation(ip)
-    let getResult = JSON.parse(resultLatLng.result.toString()) as Results<CityInfo>
-    this.cityName = getResult.result!.cityName
+
+    try {
+      // 1. 检查位置服务是否开启 (模拟器环境下可能判断不准，先尝试直接获取)
+      // let isLocationEnabled = geoLocationManager.isLocationEnabled();
+      // if (!isLocationEnabled) {
+      //   promptAction.showToast({ message: '请开启系统位置服务', duration: 3000 });
+      //   this.cityName = "定位未开启";
+      //   return;
+      // }
+
+      // 2. 获取当前位置
+      // 增加参数优先获取快速定位，防止超时
+      let requestInfo: geoLocationManager.CurrentLocationRequest = {
+        'priority': geoLocationManager.LocationRequestPriority.FIRST_FIX,
+        'scenario': geoLocationManager.LocationRequestScenario.UNSET,
+        'maxAccuracy': 0
+      };
+      
+      let location = await geoLocationManager.getCurrentLocation(requestInfo);
+      
+      // 3. 调用HMS逆地理编码接口
+      let result = await getCity(location.latitude, location.longitude);
+      
+      // 4. 解析返回结果
+      let data = JSON.parse(result.result.toString()) as HmsResponse;
+      if (data.sites && data.sites.length > 0) {
+        let address = data.sites[0].address;
+        // 优先显示locality(城市)，如果没有则显示adminArea(省份/直辖市)
+        this.cityName = address.locality || address.adminArea || "定位失败";
+        // 成功提示
+        // promptAction.showToast({ message: `定位成功: ${this.cityName}` });
+      } else {
+         this.cityName = "未知地点";
+      }
+    } catch (err) {
+      console.error("Location error: " + JSON.stringify(err));
+      // 错误提示，帮助定位问题
+      let errorMsg = '定位失败';
+      if (err.code === 3301000) { // 或者是具体的错误码
+         errorMsg = '定位失败: 请授予应用定位权限';
+      } else if (err.code === 3301100 || JSON.stringify(err).includes('3301100')) {
+         // errorMsg = '定位失败: 位置服务未开启';
+         // 模拟器特化处理：如果定位服务未开启，强制使用广州坐标进行演示
+         try {
+             promptAction.showToast({ message: '检测到模拟器定位关闭，自动使用测试坐标(广州)', duration: 2000 });
+             // 使用用户截图中的坐标
+             let lat = 23.125178;
+             let lng = 113.280637;
+             let result = await getCity(lat, lng);
+             let data = JSON.parse(result.result.toString()) as HmsResponse;
+             if (data.sites && data.sites.length > 0) {
+                let address = data.sites[0].address;
+                this.cityName = address.locality || address.adminArea || "定位失败";
+             }
+             return; // 成功回退，不再向下执行
+         } catch (e) {
+             console.error("Fallback error: " + JSON.stringify(e));
+             errorMsg = '定位失败: 位置服务未开启且备用方案失败';
+         }
+      } else {
+         errorMsg = `定位出错: ${JSON.stringify(err.message)}`;
+      }
+      promptAction.showToast({ message: errorMsg, duration: 3000 });
+      this.cityName = "定位失败";
+    }
   }
 
 

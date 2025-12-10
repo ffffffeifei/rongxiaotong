@@ -35,7 +35,7 @@
     "pages/expert/ExpertReserveAllPage",
     "pages/expert/SearchExpertInfoPage",
     "pages/common/MyQuestionPage",
-    "pages/common/MyReservePage"
+    "pages/common/MyReservePage",
     "pages/admin/ShowUsersPage",
     "pages/admin/UserDetailPage",
     "pages/QuestionInfoPage"

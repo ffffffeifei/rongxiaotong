@@ -49,3 +49,22 @@ export function  getlatlng(locationName:string){
     .request(url,option)
 
 }
+
+// HMS服务，通过经纬度获取当前信息
+export function getCity(lat:number, lng:number) {
+  let options: http.HttpRequestOptions = {
+    method: RequestMethod.POST,
+    header: {
+      "Content-Type": "application/json",
+      "Authorization": `Bearer ${apiKey}`
+    },
+    extraData: {
+      "location": {
+        "lng": lng,
+        "lat": lat
+      }
+    }
+  }
+  let url = `https://siteapi.cloud.huawei.com/mapApi/v1/siteService/reverseGeocode`
+  return HttpManager.getInstance().request(url, options)
+}
