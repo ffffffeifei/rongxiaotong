@@ -5,7 +5,7 @@ import request from '@ohos.request';
 import fs from '@ohos.file.fs'
 import common from '@ohos.app.ability.common';
 import { Datas, Knowledges, TypeItem, UploadBody } from '../../viewmodels/Knowledges';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { BusinessError } from '@ohos.base';
 import { baseUrl } from '../../apis/BaseData';
 import { insertKnowledge, updateKnowledge } from '../../apis/KnowledfeApi';
 
@@ -198,7 +198,7 @@ struct ExpertKnowledgeEditPage {
 
         if (!this.isShow) {
           Row() {
-            Button(this.flag=="add"?'新增':'保存')
+            Button('保存')
               .fontColor(Color.White)
               .backgroundColor(Color.Red)
               .type(ButtonType.Normal)
@@ -224,6 +224,9 @@ struct ExpertKnowledgeEditPage {
                     setTimeout(()=>{
                       router.back()
                     },1000)
+                  }).catch((err: BusinessError) => {
+                    console.error(`Add knowledge failed: ${err.code}, ${err.message}`)
+                    promptAction.showToast({ message: `保存失败: ${err.message}` })
                   })
                 }
               })
