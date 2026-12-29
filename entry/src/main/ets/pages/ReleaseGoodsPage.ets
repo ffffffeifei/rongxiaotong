@@ -29,45 +29,43 @@ struct ReleaseGoodsPage {
   @State info: Goods = new Goods()
   //
   @State imgDatas: string[] = [];
+  @State copyingImage: boolean = false;
   @StorageProp('token') token: string = ''
 
   // 获取照片url集
-  getAllImg() {
+  async getAllImg(): Promise<void> {
     try {
       let PhotoSelectOptions = new picker.PhotoSelectOptions();
       PhotoSelectOptions.MIMEType = picker.PhotoViewMIMETypes.IMAGE_TYPE;
       PhotoSelectOptions.maxSelectNumber = 1;
       let photoPicker = new picker.PhotoViewPicker();
-      photoPicker.select(PhotoSelectOptions).then((PhotoSelectResult) => {
-        this.imgDatas = PhotoSelectResult.photoUris;
-        this.writeImage()
-      }).catch((err: BusinessError) => {
-
-      });
+      const result: picker.PhotoSelectResult = await photoPicker.select(PhotoSelectOptions);
+      if (result.photoUris.length === 0) {
+        return;
+      }
+      this.imgDatas = result.photoUris;
+      await this.writeImage(this.imgDatas[0]);
     } catch (err) {
     }
   }
 
   //写文件
-  writeImage() {
-    let URI = this.imgDatas[0]
-    let cacheDir = getContext(this).cacheDir
-    let srcFile = fs.openSync(URI, fs.OpenMode.READ_ONLY);
-    let destFile = fs.openSync(cacheDir + "/file.png", fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
-    // 读取源文件内容并写入至目的文件
-    let bufSize = 4096;
-    let readSize = 0;
-    let buf = new ArrayBuffer(bufSize);
-    let readLen = fs.readSync(srcFile.fd, buf, { offset: readSize });
-    while (readLen > 0) {
-      readSize += readLen;
-      fs.writeSync(destFile.fd, buf);
-      readLen = fs.readSync(srcFile.fd, buf, { offset: readSize });
+  async writeImage(uri: string): Promise<void> {
+    const cachePath: string = getContext(this).cacheDir + "/goods.png";
+    this.copyingImage = true;
+    try {
+      const srcFile: fs.File = await fs.open(uri, fs.OpenMode.READ_ONLY);
+      try {
+        await fs.copyFile(srcFile.fd, cachePath);
+      } finally {
+        await fs.close(srcFile);
+      }
+      if (this.imgDatas[0] === uri) {
+        this.uploadFile();
+      }
+    } finally {
+      this.copyingImage = false;
     }
-    // 关闭文件
-    fs.closeSync(srcFile);
-    fs.closeSync(destFile);
-    this.uploadFile();
   }
 
   //上传文件
@@ -79,7 +77,7 @@ struct ReleaseGoodsPage {
       header: { Authorization: this.token },
       method: 'POST',
       files: [
-        { filename: '', name: 'file', uri: "internal://cache/file.png", type: 'image/png' }
+        { filename: '', name: 'file', uri: "internal://cache/goods.png", type: 'image/png' }
       ],
       data: []
     }
@@ -179,6 +177,7 @@ struct ReleaseGoodsPage {
                   Image($r('app.media.camera')).width(40).height(40)
                   Text('添加照片').fontSize(16)
                 }
+                .enabled(!this.copyingImage)
                 .onClick(() => {
                   this.isShow = true;
                 })
@@ -241,6 +240,7 @@ struct ReleaseGoodsPage {
         if (!this.isShow) {
           Row() {
             Button("保存")
+              .enabled(!this.copyingImage)
               .fontColor(Color.White)
               .backgroundColor(Color.Red)
               .type(ButtonType.Normal)
